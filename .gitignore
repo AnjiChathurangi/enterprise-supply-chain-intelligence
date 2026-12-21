@@ -1,0 +1,40 @@
+# Python environment
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Credentials and local configuration
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+
+# IDE
+.vscode/
+.vs/
+.idea/
+
+# Build and temporary files
+bin/
+obj/
+*.user
+*.suo
+*.log
+*.tmp
+
+# Database files
+*.mdf
+*.ldf
+*.ndf
+*.bak
+
+# Office temporary files
+~$*
+
+# Operating system
+.DS_Store
+Thumbs.db
