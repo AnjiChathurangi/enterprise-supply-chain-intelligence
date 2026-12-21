@@ -1,0 +1,337 @@
+table_name,column_position,column_name,observed_pandas_dtype,is_primary_key,is_foreign_key,references,null_count,null_percentage,distinct_count,observed_nullable,example_values,business_definition
+factories,1,factory_id,str,True,False,,0,0.0,3,False,FAC001 | FAC002 | FAC003,Unique factory identifier or factory reference.
+factories,2,factory_name,str,False,False,,0,0.0,3,False,IM Biyagama | IM Katunayake | IM Koggala,
+factories,3,location,str,False,False,,0,0.0,3,False,Biyagama | Katunayake | Koggala,
+factories,4,number_of_lines,int64,False,False,,0,0.0,3,False,6 | 5 | 4,
+factories,5,country,str,False,False,,0,0.0,1,False,Sri Lanka,
+factories,6,operating_status,str,False,False,,0,0.0,1,False,Active,
+warehouses,1,warehouse_id,str,True,False,,0,0.0,6,False,WH001 | WH002 | WH003,Unique warehouse identifier or warehouse reference.
+warehouses,2,factory_id,str,False,True,factories.factory_id,0,0.0,3,False,FAC001 | FAC002 | FAC003,Unique factory identifier or factory reference.
+warehouses,3,warehouse_name,str,False,False,,0,0.0,6,False,Biyagama Raw Materials | Biyagama Finished Goods | Katunayake Raw Materials,
+warehouses,4,warehouse_type,str,False,False,,0,0.0,2,False,Raw Materials | Finished Goods,
+warehouses,5,storage_capacity_m3,int64,False,False,,0,0.0,6,False,1812 | 4209 | 3791,
+warehouses,6,operating_status,str,False,False,,0,0.0,1,False,Active,
+production_lines,1,line_id,str,True,False,,0,0.0,15,False,LINE001 | LINE002 | LINE003,
+production_lines,2,factory_id,str,False,True,factories.factory_id,0,0.0,3,False,FAC001 | FAC002 | FAC003,Unique factory identifier or factory reference.
+production_lines,3,line_name,str,False,False,,0,0.0,15,False,Biyagama Line 01 | Biyagama Line 02 | Biyagama Line 03,
+production_lines,4,workers_per_shift,int64,False,False,,0,0.0,13,False,21 | 34 | 30,
+production_lines,5,shifts_per_day,int64,False,False,,0,0.0,1,False,2,
+production_lines,6,shift_duration_minutes,int64,False,False,,0,0.0,1,False,480,
+production_lines,7,target_efficiency,float64,False,False,,0,0.0,15,False,0.8141 | 0.9142 | 0.8676,
+production_lines,8,baseline_downtime_rate,float64,False,False,,0,0.0,15,False,0.1471 | 0.1243 | 0.0745,
+production_lines,9,operating_status,str,False,False,,0,0.0,1,False,Active,
+suppliers,1,supplier_id,str,True,False,,0,0.0,40,False,SUP001 | SUP002 | SUP003,Supplier identifier.
+suppliers,2,supplier_name,str,False,False,,0,0.0,40,False,"Rodriguez, Figueroa and Sanchez Materials | Doyle Ltd Materials | Mcclain, Miller and Henderson Materials",
+suppliers,3,country,str,False,False,,0,0.0,6,False,Bangladesh | Sri Lanka | China,
+suppliers,4,supplier_type,str,False,False,,0,0.0,2,False,International | Domestic,
+suppliers,5,currency,str,False,False,,0,0.0,2,False,USD | LKR,
+suppliers,6,standard_lead_time_days,int64,False,False,,0,0.0,30,False,22 | 24 | 5,
+suppliers,7,payment_terms_days,int64,False,False,,0,0.0,4,False,15 | 60 | 30,
+suppliers,8,delivery_reliability,float64,False,False,,0,0.0,40,False,0.9031 | 0.8124 | 0.758,
+suppliers,9,baseline_rejection_rate,float64,False,False,,0,0.0,39,False,0.0508 | 0.0425 | 0.0483,
+suppliers,10,supplier_rating,str,False,False,,0,0.0,3,False,B | C | A,
+suppliers,11,supplier_status,str,False,False,,0,0.0,1,False,Active,
+customers,1,customer_id,str,True,False,,0,0.0,100,False,CUS001 | CUS002 | CUS003,Customer identifier.
+customers,2,customer_name,str,False,False,,0,0.0,99,False,Ryan PLC Apparel | George Group Apparel | Rodriguez LLC Apparel,
+customers,3,country,str,False,False,,0,0.0,8,False,Netherlands | Sri Lanka | United Kingdom,
+customers,4,market_type,str,False,False,,0,0.0,2,False,Export | Domestic,
+customers,5,customer_segment,str,False,False,,0,0.0,4,False,Wholesale Distributor | Retail Chain | Corporate Buyer,
+customers,6,currency,str,False,False,,0,0.0,6,False,EUR | LKR | GBP,
+customers,7,payment_terms_days,int64,False,False,,0,0.0,4,False,30 | 15 | 60,
+customers,8,demand_weight,float64,False,False,,0,0.0,100,False,0.9066 | 1.4716 | 0.6029,
+customers,9,customer_status,str,False,False,,0,0.0,1,False,Active,
+products,1,product_id,str,True,False,,0,0.0,60,False,PRD001 | PRD002 | PRD003,Finished product identifier.
+products,2,sku,str,False,False,,0,0.0,60,False,IM-FG-0001 | IM-FG-0002 | IM-FG-0003,
+products,3,product_name,str,False,False,,0,0.0,60,False,T-Shirts Style 001 | Polo Shirts Style 002 | Sportswear Style 003,
+products,4,product_category,str,False,False,,0,0.0,6,False,T-Shirts | Polo Shirts | Sportswear,
+products,5,unit_of_measure,str,False,False,,0,0.0,1,False,PCS,Measurement unit associated with the quantity.
+products,6,standard_selling_price_lkr,float64,False,False,,0,0.0,60,False,2486.29 | 2987.33 | 4609.55,
+products,7,standard_unit_cost_lkr,float64,False,False,,0,0.0,60,False,1351.3 | 1886.52 | 1887.32,
+products,8,ideal_cycle_time_minutes,float64,False,False,,0,0.0,59,False,0.947 | 1.51 | 1.258,Ideal manufacturing time per finished unit.
+products,9,demand_weight,float64,False,False,,0,0.0,60,False,0.6748 | 0.9143 | 0.6039,
+products,10,product_status,str,False,False,,0,0.0,1,False,Active,
+products,11,standard_material_cost_lkr,float64,False,False,,0,0.0,60,False,1247.13 | 1720.42 | 1748.94,
+products,12,standard_labour_cost_lkr,float64,False,False,,0,0.0,59,False,61.56 | 98.15 | 81.77,
+products,13,standard_overhead_cost_lkr,float64,False,False,,0,0.0,59,False,42.61 | 67.95 | 56.61,
+materials,1,material_id,str,True,False,,0,0.0,80,False,MAT001 | MAT002 | MAT003,Raw material identifier.
+materials,2,material_code,str,False,False,,0,0.0,80,False,IM-RM-0001 | IM-RM-0002 | IM-RM-0003,
+materials,3,material_name,str,False,False,,0,0.0,80,False,Fabric Type 001 | Thread Type 002 | Buttons Type 003,
+materials,4,material_category,str,False,False,,0,0.0,8,False,Fabric | Thread | Buttons,
+materials,5,unit_of_measure,str,False,False,,0,0.0,2,False,M | PCS,Measurement unit associated with the quantity.
+materials,6,standard_unit_cost_lkr,float64,False,False,,0,0.0,80,False,951.88 | 1.29 | 16.88,
+materials,7,minimum_order_quantity,int64,False,False,,0,0.0,76,False,193 | 3955 | 1835,Minimum permitted purchasing quantity.
+materials,8,standard_lead_time_days,int64,False,False,,0,0.0,26,False,12 | 8 | 11,
+materials,9,material_status,str,False,False,,0,0.0,1,False,Active,
+supplier_materials,1,supplier_material_id,str,True,False,,0,0.0,237,False,SM00001 | SM00002 | SM00003,
+supplier_materials,2,supplier_id,str,False,True,suppliers.supplier_id,0,0.0,40,False,SUP002 | SUP025 | SUP016,Supplier identifier.
+supplier_materials,3,material_id,str,False,True,materials.material_id,0,0.0,80,False,MAT001 | MAT002 | MAT003,Raw material identifier.
+supplier_materials,4,unit_price,float64,False,False,,0,0.0,235,False,3.402156 | 3.311125 | 2.965688,
+supplier_materials,5,currency,str,False,False,,0,0.0,2,False,USD | LKR,
+supplier_materials,6,unit_price_lkr,float64,False,False,,0,0.0,234,False,1088.69 | 1059.56 | 949.02,
+supplier_materials,7,lead_time_days,int64,False,False,,0,0.0,48,False,25 | 17 | 47,
+supplier_materials,8,minimum_order_quantity,int64,False,False,,0,0.0,225,False,215 | 219 | 286,Minimum permitted purchasing quantity.
+supplier_materials,9,is_preferred_supplier,bool,False,False,,0,0.0,2,False,False | True,
+supplier_materials,10,supplier_material_status,str,False,False,,0,0.0,1,False,Active,
+bill_of_materials,1,bom_id,str,True,False,,0,0.0,330,False,BOM00001 | BOM00002 | BOM00003,
+bill_of_materials,2,product_id,str,False,True,products.product_id,0,0.0,60,False,PRD001 | PRD002 | PRD003,Finished product identifier.
+bill_of_materials,3,material_id,str,False,True,materials.material_id,0,0.0,75,False,MAT049 | MAT010 | MAT077,Raw material identifier.
+bill_of_materials,4,quantity_per_unit,float64,False,False,,0,0.0,146,False,0.929 | 69.076 | 3.0,
+bill_of_materials,5,unit_of_measure,str,False,False,,0,0.0,2,False,M | PCS,Measurement unit associated with the quantity.
+bill_of_materials,6,wastage_rate,float64,False,False,,0,0.0,235,False,0.0503 | 0.0249 | 0.0074,Expected material wastage expressed as a proportion.
+bill_of_materials,7,gross_quantity_per_unit,float64,False,False,,0,0.0,304,False,0.975729 | 70.795992 | 3.0222,Material requirement per unit including planned wastage.
+bill_of_materials,8,standard_material_cost_lkr,float64,False,False,,0,0.0,322,False,1072.21 | 130.26 | 18.07,
+bill_of_materials,9,bom_version,float64,False,False,,0,0.0,1,False,1.0,
+bill_of_materials,10,bom_status,str,False,False,,0,0.0,1,False,Active,
+exchange_rates,1,exchange_rate_id,str,True,False,,0,0.0,6576,False,FX000001 | FX000002 | FX000003,
+exchange_rates,2,rate_date,str,False,False,,0,0.0,1096,False,2023-01-01 | 2023-01-02 | 2023-01-03,
+exchange_rates,3,currency_code,str,False,False,,0,0.0,6,False,LKR | USD | GBP,
+exchange_rates,4,base_currency,str,False,False,,0,0.0,1,False,LKR,
+exchange_rates,5,exchange_rate,float64,False,False,,0,0.0,5481,False,1.0 | 365.0 | 364.360638,LKR equivalent of one unit of transaction currency.
+exchange_rates,6,rate_type,str,False,False,,0,0.0,1,False,Synthetic Daily Rate,
+inventory_policies,1,policy_id,str,True,False,,0,0.0,240,False,POL00001 | POL00002 | POL00003,
+inventory_policies,2,warehouse_id,str,False,True,warehouses.warehouse_id,0,0.0,3,False,WH001 | WH003 | WH005,Unique warehouse identifier or warehouse reference.
+inventory_policies,3,material_id,str,False,True,materials.material_id,0,0.0,80,False,MAT001 | MAT002 | MAT003,Raw material identifier.
+inventory_policies,4,preferred_supplier_id,str,False,True,suppliers.supplier_id,0,0.0,27,False,SUP025 | SUP035 | SUP038,
+inventory_policies,5,average_daily_demand,float64,False,False,,0,0.0,226,False,193.175 | 4778.641 | 528.34,
+inventory_policies,6,daily_demand_std,float64,False,False,,0,0.0,226,False,57.953 | 1433.592 | 158.502,
+inventory_policies,7,lead_time_days,int64,False,False,,0,0.0,34,False,17 | 18 | 1,
+inventory_policies,8,target_service_level,float64,False,False,,0,0.0,1,False,0.95,
+inventory_policies,9,safety_stock,int64,False,False,,0,0.0,211,False,394 | 10006 | 261,Buffer stock held against demand uncertainty.
+inventory_policies,10,reorder_point,int64,False,False,,0,0.0,223,False,3678 | 96022 | 790,Inventory position threshold for replenishment.
+inventory_policies,11,target_stock,int64,False,False,,0,0.0,224,False,6383 | 162923 | 8187,Desired inventory position after replenishment.
+inventory_policies,12,minimum_order_quantity,int64,False,False,,0,0.0,80,False,219 | 5613 | 2149,Minimum permitted purchasing quantity.
+inventory_policies,13,coverage_days,int64,False,False,,0,0.0,1,False,14,
+inventory_policies,14,unit_of_measure,str,False,False,,0,0.0,2,False,M | PCS,Measurement unit associated with the quantity.
+inventory_policies,15,effective_date,str,False,False,,0,0.0,1,False,2023-01-01,
+inventory_policies,16,policy_status,str,False,False,,0,0.0,2,False,Active | Inactive,
+inventory_movements,1,movement_id,str,True,False,,0,0.0,113027,False,MOV00000001 | MOV00000002 | MOV00000003,
+inventory_movements,2,movement_date,str,False,False,,0,0.0,1093,False,2023-01-01 | 2023-01-02 | 2023-01-03,
+inventory_movements,3,warehouse_id,str,False,True,warehouses.warehouse_id,0,0.0,6,False,WH001 | WH003 | WH005,Unique warehouse identifier or warehouse reference.
+inventory_movements,4,item_type,str,False,False,,0,0.0,2,False,MATERIAL | PRODUCT,
+inventory_movements,5,item_id,str,False,False,,0,0.0,135,False,MAT001 | MAT002 | MAT003,
+inventory_movements,6,movement_type,str,False,False,,0,0.0,5,False,OPENING_BALANCE | PRODUCTION_ISSUE | PRODUCTION_RECEIPT,
+inventory_movements,7,direction,str,False,False,,0,0.0,2,False,IN | OUT,
+inventory_movements,8,quantity,float64,False,False,,0,0.0,28705,False,5106.4 | 130338.4 | 6550.0,
+inventory_movements,9,unit_cost_lkr,float64,False,False,,0,0.0,64979,False,951.88 | 1.29 | 16.88,
+inventory_movements,10,movement_value_lkr,float64,False,False,,0,0.0,110220,False,4860680.03 | 168136.54 | 110564.0,Monetary value of an inventory movement.
+inventory_movements,11,opening_quantity,float64,False,False,,0,0.0,45827,False,0.0 | 12920.8 | 856715.2,Inventory quantity before the movement.
+inventory_movements,12,closing_quantity,float64,False,False,,0,0.0,45923,False,5106.4 | 130338.4 | 6550.0,Inventory quantity after the movement.
+inventory_movements,13,opening_value_lkr,float64,False,False,,0,0.0,101480,False,0.0 | 14377103.37 | 2484474.08,
+inventory_movements,14,closing_value_lkr,float64,False,False,,0,0.0,101680,False,4860680.03 | 168136.54 | 110564.0,
+inventory_movements,15,reference_type,str,False,False,,0,0.0,5,False,OPENING_BALANCE | MATERIAL_CONSUMPTION | PRODUCTION_ORDER,
+inventory_movements,16,reference_id,str,False,False,,0,0.0,112623,False,OPENING_2023 | CON00000001 | CON00000002,Identifier of the related business transaction.
+inventory_snapshots,1,snapshot_id,str,True,False,,0,0.0,75735,False,SNP00000001 | SNP00000002 | SNP00000003,
+inventory_snapshots,2,snapshot_date,str,False,False,,0,0.0,187,False,2023-01-01 | 2023-01-08 | 2023-01-15,
+inventory_snapshots,3,warehouse_id,str,False,True,warehouses.warehouse_id,0,0.0,6,False,WH001 | WH002 | WH003,Unique warehouse identifier or warehouse reference.
+inventory_snapshots,4,item_type,str,False,False,,0,0.0,2,False,MATERIAL | PRODUCT,
+inventory_snapshots,5,item_id,str,False,False,,0,0.0,135,False,MAT001 | MAT002 | MAT003,
+inventory_snapshots,6,stock_quantity,float64,False,False,,0,0.0,19132,False,5106.4 | 130338.4 | 6550.0,Physical stock quantity at the snapshot date.
+inventory_snapshots,7,average_unit_cost_lkr,float64,False,False,,0,0.0,20321,False,951.88 | 1.29 | 16.88,Moving weighted average inventory cost per unit.
+inventory_snapshots,8,inventory_value_lkr,float64,False,False,,0,0.0,27806,False,4860680.03 | 168136.54 | 110564.0,Inventory carrying value in Sri Lankan rupees.
+purchase_requisitions,1,pr_id,str,True,False,,0,0.0,9519,False,PR0000001 | PR0000002 | PR0000003,
+purchase_requisitions,2,request_date,str,False,False,,0,0.0,822,False,2023-01-02 | 2023-01-03 | 2023-01-04,
+purchase_requisitions,3,warehouse_id,str,False,True,warehouses.warehouse_id,0,0.0,3,False,WH001 | WH003 | WH005,Unique warehouse identifier or warehouse reference.
+purchase_requisitions,4,material_id,str,False,True,materials.material_id,0,0.0,75,False,MAT002 | MAT044 | MAT011,Raw material identifier.
+purchase_requisitions,5,requested_quantity,float64,False,False,,0,0.0,7709,False,69863.328 | 899.0 | 6653.0,
+purchase_requisitions,6,required_date,str,False,False,,0,0.0,1118,False,2023-01-26 | 2023-01-28 | 2023-02-04,
+purchase_requisitions,7,request_reason,str,False,False,,0,0.0,1,False,Material Replenishment,
+purchase_requisitions,8,pr_status,str,False,False,,0,0.0,1,False,Converted to PO,
+purchase_orders,1,po_id,str,True,False,,0,0.0,9519,False,PO0000001 | PO0000002 | PO0000003,
+purchase_orders,2,supplier_id,str,False,True,suppliers.supplier_id,0,0.0,40,False,SUP008 | SUP010 | SUP021,Supplier identifier.
+purchase_orders,3,warehouse_id,str,False,False,,0,0.0,3,False,WH001 | WH003 | WH005,Unique warehouse identifier or warehouse reference.
+purchase_orders,4,order_date,str,False,False,,0,0.0,822,False,2023-01-02 | 2023-01-03 | 2023-01-04,
+purchase_orders,5,expected_delivery_date,str,False,False,,0,0.0,1118,False,2023-01-26 | 2023-01-28 | 2023-02-04,
+purchase_orders,6,currency,str,False,False,,0,0.0,2,False,USD | LKR,
+purchase_orders,7,exchange_rate,float64,False,False,,0,0.0,820,False,364.360638 | 363.512415 | 1.0,LKR equivalent of one unit of transaction currency.
+purchase_orders,8,order_amount,float64,False,False,,0,0.0,9368,False,279.38 | 226.98 | 238.99,
+purchase_orders,9,order_amount_lkr,float64,False,False,,0,0.0,9516,False,101795.08 | 82702.58 | 87078.55,
+purchase_orders,10,payment_terms_days,int64,False,False,,0,0.0,4,False,30 | 45 | 60,
+purchase_orders,11,po_status,str,False,False,,0,0.0,3,False,Completed | Open | Partially Received,
+purchase_order_items,1,po_item_id,str,True,False,,0,0.0,9519,False,POI0000001 | POI0000002 | POI0000003,
+purchase_order_items,2,po_id,str,False,True,purchase_orders.po_id,0,0.0,9519,False,PO0000001 | PO0000002 | PO0000003,
+purchase_order_items,3,pr_id,str,False,False,,0,0.0,9519,False,PR0000001 | PR0000002 | PR0000003,
+purchase_order_items,4,material_id,str,False,True,materials.material_id,0,0.0,75,False,MAT002 | MAT044 | MAT011,Raw material identifier.
+purchase_order_items,5,ordered_quantity,float64,False,False,,0,0.0,7707,False,69863.328 | 899.0 | 6653.0,Quantity requested in an order line.
+purchase_order_items,6,received_quantity,float64,False,False,,0,0.0,7582,False,69863.328 | 899.0 | 6653.0,Physical quantity received.
+purchase_order_items,7,accepted_quantity,float64,False,False,,0,0.0,7759,False,65545.432 | 875.0 | 6634.0,Quantity accepted after quality inspection.
+purchase_order_items,8,rejected_quantity,float64,False,False,,0,0.0,4146,False,4317.896 | 24.0 | 19.0,Quantity rejected during quality inspection.
+purchase_order_items,9,outstanding_quantity,float64,False,False,,0,0.0,197,False,0.0 | 3548.0 | 3567.0,Order quantity remaining unreceived or undispatched.
+purchase_order_items,10,unit_of_measure,str,False,False,,0,0.0,2,False,M | PCS,Measurement unit associated with the quantity.
+purchase_order_items,11,unit_price,float64,False,False,,0,0.0,9401,False,0.003999 | 0.252478 | 0.035922,
+purchase_order_items,12,unit_price_lkr,float64,False,False,,0,0.0,9518,False,1.457078 | 91.993045 | 13.088563,
+purchase_order_items,13,line_amount,float64,False,False,,0,0.0,9368,False,279.38 | 226.98 | 238.99,
+purchase_order_items,14,line_amount_lkr,float64,False,False,,0,0.0,9516,False,101795.08 | 82702.58 | 87078.55,
+purchase_order_items,15,item_status,str,False,False,,0,0.0,3,False,Completed | Open | Partially Received,
+inbound_deliveries,1,ibd_id,str,True,False,,0,0.0,11211,False,IBD0000001 | IBD0000002 | IBD0000003,
+inbound_deliveries,2,po_id,str,False,True,purchase_orders.po_id,0,0.0,9331,False,PO0000030 | PO0000035 | PO0000006,
+inbound_deliveries,3,supplier_id,str,False,False,,0,0.0,40,False,SUP027 | SUP012 | SUP024,Supplier identifier.
+inbound_deliveries,4,warehouse_id,str,False,False,,0,0.0,3,False,WH005 | WH001 | WH003,Unique warehouse identifier or warehouse reference.
+inbound_deliveries,5,dispatch_date,str,False,False,,0,0.0,1088,False,2023-01-08 | 2023-01-09 | 2023-01-12,
+inbound_deliveries,6,expected_delivery_date,str,False,False,,0,0.0,1080,False,2023-01-11 | 2023-01-17 | 2023-01-20,
+inbound_deliveries,7,actual_delivery_date,str,False,False,,0,0.0,1082,False,2023-01-10 | 2023-01-15 | 2023-01-16,
+inbound_deliveries,8,delivery_status,str,False,False,,0,0.0,1,False,Delivered,
+goods_receipts,1,grn_id,str,True,False,,0,0.0,11211,False,GRN0000001 | GRN0000002 | GRN0000003,
+goods_receipts,2,ibd_id,str,False,True,inbound_deliveries.ibd_id,0,0.0,11211,False,IBD0000001 | IBD0000002 | IBD0000003,
+goods_receipts,3,warehouse_id,str,False,True,warehouses.warehouse_id,0,0.0,3,False,WH005 | WH001 | WH003,Unique warehouse identifier or warehouse reference.
+goods_receipts,4,receipt_date,str,False,False,,0,0.0,1082,False,2023-01-10 | 2023-01-15 | 2023-01-16,
+goods_receipts,5,receipt_status,str,False,False,,0,0.0,2,False,Partially Accepted | Accepted,
+goods_receipt_items,1,grn_item_id,str,True,False,,0,0.0,11211,False,GRI0000001 | GRI0000002 | GRI0000003,
+goods_receipt_items,2,grn_id,str,False,True,goods_receipts.grn_id,0,0.0,11211,False,GRN0000001 | GRN0000002 | GRN0000003,
+goods_receipt_items,3,po_item_id,str,False,True,purchase_order_items.po_item_id,0,0.0,9331,False,POI0000030 | POI0000035 | POI0000006,
+goods_receipt_items,4,material_id,str,False,True,materials.material_id,0,0.0,75,False,MAT046 | MAT040 | MAT060,Raw material identifier.
+goods_receipt_items,5,received_quantity,float64,False,False,,0,0.0,8802,False,256.671 | 3158.0 | 812.0,Physical quantity received.
+goods_receipt_items,6,accepted_quantity,float64,False,False,,0,0.0,8928,False,246.389 | 3102.0 | 772.0,Quantity accepted after quality inspection.
+goods_receipt_items,7,rejected_quantity,float64,False,False,,0,0.0,4834,False,10.282 | 56.0 | 40.0,Quantity rejected during quality inspection.
+goods_receipt_items,8,unit_of_measure,str,False,False,,0,0.0,2,False,M | PCS,Measurement unit associated with the quantity.
+goods_receipt_items,9,unit_cost_lkr,float64,False,False,,0,0.0,9330,False,84.23021 | 30.408418 | 58.583779,
+goods_receipt_items,10,received_value_lkr,float64,False,False,,0,0.0,11209,False,21619.45 | 96029.78 | 47570.03,
+goods_receipt_items,11,accepted_value_lkr,float64,False,False,,0,0.0,11210,False,20753.4 | 94326.91 | 45226.68,
+production_plans,1,plan_id,str,True,False,,0,0.0,11745,False,PLN0000001 | PLN0000002 | PLN0000003,
+production_plans,2,plan_date,str,False,False,,0,0.0,783,False,2023-01-02 | 2023-01-03 | 2023-01-04,
+production_plans,3,factory_id,str,False,False,,0,0.0,3,False,FAC001 | FAC002 | FAC003,Unique factory identifier or factory reference.
+production_plans,4,line_id,str,False,False,,0,0.0,15,False,LINE001 | LINE002 | LINE003,
+production_plans,5,product_id,str,False,True,products.product_id,0,0.0,60,False,PRD028 | PRD025 | PRD015,Finished product identifier.
+production_plans,6,planned_quantity,int64,False,False,,0,0.0,756,False,436 | 456 | 416,
+production_plans,7,planned_minutes,int64,False,False,,0,0.0,1,False,960,
+production_plans,8,plan_status,str,False,False,,0,0.0,2,False,Executed | Material Shortage,
+production_orders,1,production_order_id,str,True,False,,0,0.0,11745,False,PRO0000001 | PRO0000002 | PRO0000003,
+production_orders,2,plan_id,str,False,True,production_plans.plan_id,0,0.0,11745,False,PLN0000001 | PLN0000002 | PLN0000003,
+production_orders,3,production_date,str,False,False,,0,0.0,783,False,2023-01-02 | 2023-01-03 | 2023-01-04,
+production_orders,4,factory_id,str,False,False,,0,0.0,3,False,FAC001 | FAC002 | FAC003,Unique factory identifier or factory reference.
+production_orders,5,line_id,str,False,True,production_lines.line_id,0,0.0,15,False,LINE001 | LINE002 | LINE003,
+production_orders,6,product_id,str,False,True,products.product_id,0,0.0,60,False,PRD028 | PRD025 | PRD015,Finished product identifier.
+production_orders,7,planned_quantity,int64,False,False,,0,0.0,756,False,436 | 456 | 416,
+production_orders,8,produced_quantity,int64,False,False,,0,0.0,938,False,360 | 456 | 416,
+production_orders,9,accepted_quantity,int64,False,False,,0,0.0,905,False,345 | 436 | 395,Quantity accepted after quality inspection.
+production_orders,10,rejected_quantity,int64,False,False,,0,0.0,62,False,15 | 20 | 21,Quantity rejected during quality inspection.
+production_orders,11,material_cost_lkr,float64,False,False,,0,0.0,11736,False,756382.72 | 511516.37 | 735190.45,
+production_orders,12,labour_cost_lkr,float64,False,False,,0,0.0,10145,False,53088.1 | 28073.5 | 50422.45,
+production_orders,13,overhead_cost_lkr,float64,False,False,,0,0.0,10145,False,36753.3 | 19435.5 | 34907.85,
+production_orders,14,total_production_cost_lkr,float64,False,False,,0,0.0,11743,False,846224.12 | 559025.37 | 820520.75,
+production_orders,15,actual_unit_cost_lkr,float64,False,False,,0,0.0,11740,False,2452.823536 | 1282.16828 | 2077.267722,
+production_orders,16,production_loss_lkr,float64,False,False,,0,0.0,4,False,0.0 | 2178.95 | 1402.69,
+production_orders,17,production_status,str,False,False,,0,0.0,3,False,Partially Completed | Completed | Not Started,
+material_consumption,1,consumption_id,str,True,False,,0,0.0,66208,False,CON00000001 | CON00000002 | CON00000003,
+material_consumption,2,production_order_id,str,False,True,production_orders.production_order_id,0,0.0,11742,False,PRO0000001 | PRO0000002 | PRO0000003,
+material_consumption,3,consumption_date,str,False,False,,0,0.0,783,False,2023-01-02 | 2023-01-03 | 2023-01-04,
+material_consumption,4,warehouse_id,str,False,False,,0,0.0,3,False,WH001 | WH003 | WH005,Unique warehouse identifier or warehouse reference.
+material_consumption,5,material_id,str,False,True,materials.material_id,0,0.0,75,False,MAT009 | MAT026 | MAT022,Raw material identifier.
+material_consumption,6,consumed_quantity,float64,False,False,,0,0.0,21452,False,543.578 | 35632.418 | 254.956,
+material_consumption,7,unit_of_measure,str,False,False,,0,0.0,2,False,M | PCS,Measurement unit associated with the quantity.
+material_consumption,8,unit_cost_lkr,float64,False,False,,0,0.0,29578,False,1112.71 | 2.9 | 100.620001,
+material_consumption,9,consumption_cost_lkr,float64,False,False,,0,0.0,65555,False,604844.68 | 103334.01 | 25653.67,
+production_operations,1,operation_id,str,True,False,,0,0.0,11745,False,OPR0000001 | OPR0000002 | OPR0000003,
+production_operations,2,production_order_id,str,False,True,production_orders.production_order_id,0,0.0,11745,False,PRO0000001 | PRO0000002 | PRO0000003,
+production_operations,3,operation_date,str,False,False,,0,0.0,783,False,2023-01-02 | 2023-01-03 | 2023-01-04,
+production_operations,4,line_id,str,False,False,,0,0.0,15,False,LINE001 | LINE002 | LINE003,
+production_operations,5,operation_name,str,False,False,,0,0.0,1,False,Garment Manufacturing,
+production_operations,6,planned_minutes,int64,False,False,,0,0.0,1,False,960,
+production_operations,7,downtime_minutes,float64,False,False,,0,0.0,8440,False,141.78 | 167.4 | 90.6,
+production_operations,8,idle_minutes,float64,False,False,,0,0.0,4829,False,1.48 | 360.7 | 93.67,
+production_operations,9,operating_minutes,float64,False,False,,0,0.0,10145,False,816.74 | 431.9 | 775.73,
+production_operations,10,ideal_cycle_time_minutes,float64,False,False,,0,0.0,59,False,1.79 | 0.849 | 1.546,Ideal manufacturing time per finished unit.
+production_operations,11,produced_quantity,int64,False,False,,0,0.0,938,False,360 | 456 | 416,
+production_operations,12,accepted_quantity,int64,False,False,,0,0.0,905,False,345 | 436 | 395,Quantity accepted after quality inspection.
+production_operations,13,availability,float64,False,False,,0,0.0,10145,False,0.850771 | 0.449896 | 0.808052,
+production_operations,14,performance,float64,False,False,,0,0.0,11438,False,0.78899 | 0.896374 | 0.829072,
+production_operations,15,quality_rate,float64,False,False,,0,0.0,5047,False,0.958333 | 0.95614 | 0.949519,
+production_operations,16,oee,float64,False,False,,0,0.0,7787,False,0.643281 | 0.385588 | 0.636115,
+quality_inspections,1,inspection_id,str,True,False,,0,0.0,22953,False,QI0000001 | QI0000002 | QI0000003,
+quality_inspections,2,inspection_date,str,False,False,,0,0.0,1092,False,2023-01-02 | 2023-01-03 | 2023-01-04,
+quality_inspections,3,inspection_type,str,False,False,,0,0.0,2,False,Finished Product | Incoming Material,
+quality_inspections,4,reference_id,str,False,False,,0,0.0,22953,False,PRO0000001 | PRO0000002 | PRO0000003,Identifier of the related business transaction.
+quality_inspections,5,factory_id,str,False,True,factories.factory_id,0,0.0,3,False,FAC001 | FAC002 | FAC003,Unique factory identifier or factory reference.
+quality_inspections,6,item_type,str,False,False,,0,0.0,2,False,PRODUCT | MATERIAL,
+quality_inspections,7,item_id,str,False,False,,0,0.0,135,False,PRD028 | PRD025 | PRD015,
+quality_inspections,8,inspected_quantity,float64,False,False,,0,0.0,9205,False,360.0 | 456.0 | 416.0,
+quality_inspections,9,accepted_quantity,float64,False,False,,0,0.0,9280,False,345.0 | 436.0 | 395.0,Quantity accepted after quality inspection.
+quality_inspections,10,rejected_quantity,float64,False,False,,0,0.0,4834,False,15.0 | 20.0 | 21.0,Quantity rejected during quality inspection.
+quality_inspections,11,unit_of_measure,str,False,False,,0,0.0,2,False,PCS | M,Measurement unit associated with the quantity.
+quality_inspections,12,rejection_rate,float64,False,False,,0,0.0,13857,False,0.041667 | 0.04386 | 0.050481,
+quality_inspections,13,inspection_status,str,False,False,,0,0.0,3,False,Partially Passed | Passed | Failed,
+quality_defects,1,defect_id,str,True,False,,0,0.0,104531,False,DEF00000001 | DEF00000002 | DEF00000003,
+quality_defects,2,inspection_id,str,False,True,quality_inspections.inspection_id,0,0.0,22517,False,QI0000001 | QI0000002 | QI0000003,
+quality_defects,3,defect_category,str,False,False,,0,0.0,10,False,Stitching Defect | Measurement Error | Fabric Defect,
+quality_defects,4,defect_quantity,float64,False,False,,0,0.0,18439,False,6.0 | 3.0 | 1.0,
+quality_defects,5,unit_of_measure,str,False,False,,0,0.0,2,False,PCS | M,Measurement unit associated with the quantity.
+sales_orders,1,so_id,str,True,False,,0,0.0,17038,False,SO0000001 | SO0000002 | SO0000003,
+sales_orders,2,customer_id,str,False,True,customers.customer_id,0,0.0,100,False,CUS038 | CUS100 | CUS064,Customer identifier.
+sales_orders,3,order_date,str,False,False,,0,0.0,783,False,2023-01-02 | 2023-01-03 | 2023-01-04,
+sales_orders,4,requested_delivery_date,str,False,False,,0,0.0,1126,False,2023-02-03 | 2023-02-11 | 2023-01-13,
+sales_orders,5,currency,str,False,False,,0,0.0,6,False,EUR | AUD | LKR,
+sales_orders,6,exchange_rate,float64,False,False,,0,0.0,3442,False,386.737117 | 245.232487 | 1.0,LKR equivalent of one unit of transaction currency.
+sales_orders,7,order_amount,float64,False,False,,0,0.0,16860,False,3191.0 | 2004.1 | 961775.69,
+sales_orders,8,order_amount_lkr,float64,False,False,,0,0.0,17038,False,1234078.14 | 491470.43 | 961775.69,
+sales_orders,9,payment_terms_days,int64,False,False,,0,0.0,4,False,60 | 45 | 30,
+sales_orders,10,sales_status,str,False,False,,0,0.0,4,False,Delivered | Dispatched | Partially Dispatched,
+sales_order_items,1,sales_order_item_id,str,True,False,,0,0.0,17038,False,SOI0000001 | SOI0000002 | SOI0000003,
+sales_order_items,2,so_id,str,False,True,sales_orders.so_id,0,0.0,17038,False,SO0000001 | SO0000002 | SO0000003,
+sales_order_items,3,product_id,str,False,True,products.product_id,0,0.0,60,False,PRD039 | PRD034 | PRD025,Finished product identifier.
+sales_order_items,4,ordered_quantity,int64,False,False,,0,0.0,950,False,267 | 87 | 457,Quantity requested in an order line.
+sales_order_items,5,dispatched_quantity,int64,False,False,,0,0.0,923,False,267 | 87 | 457,Quantity issued for outbound delivery.
+sales_order_items,6,delivered_quantity,int64,False,False,,0,0.0,928,False,267 | 87 | 457,Quantity delivered to the customer.
+sales_order_items,7,outstanding_quantity,int64,False,False,,0,0.0,638,False,0 | 159 | 164,Order quantity remaining unreceived or undispatched.
+sales_order_items,8,unit_of_measure,str,False,False,,0,0.0,1,False,PCS,Measurement unit associated with the quantity.
+sales_order_items,9,unit_price,float64,False,False,,0,0.0,15654,False,11.9513 | 25.0387 | 2287.5456,
+sales_order_items,10,discount_rate,float64,False,False,,0,0.0,5,False,0.0 | 0.08 | 0.02,
+sales_order_items,11,net_unit_price,float64,False,False,,0,0.0,16094,False,11.9513 | 23.0356 | 2104.542,
+sales_order_items,12,line_amount,float64,False,False,,0,0.0,16860,False,3191.0 | 2004.1 | 961775.69,
+sales_order_items,13,line_amount_lkr,float64,False,False,,0,0.0,17038,False,1234078.14 | 491470.43 | 961775.69,
+sales_order_items,14,item_status,str,False,False,,0,0.0,4,False,Delivered | Dispatched | Partially Dispatched,
+outbound_deliveries,1,obd_id,str,True,False,,0,0.0,23464,False,OBD0000001 | OBD0000002 | OBD0000003,
+outbound_deliveries,2,so_id,str,False,True,sales_orders.so_id,0,0.0,14168,False,SO0000007 | SO0000003 | SO0000004,
+outbound_deliveries,3,customer_id,str,False,True,customers.customer_id,0,0.0,100,False,CUS023 | CUS064 | CUS002,Customer identifier.
+outbound_deliveries,4,warehouse_id,str,False,True,warehouses.warehouse_id,0,0.0,3,False,WH002 | WH004 | WH006,Unique warehouse identifier or warehouse reference.
+outbound_deliveries,5,dispatch_date,str,False,False,,0,0.0,783,False,2023-01-02 | 2023-01-03 | 2023-01-04,
+outbound_deliveries,6,requested_delivery_date,str,False,False,,0,0.0,1050,False,2023-01-11 | 2023-01-13 | 2023-01-17,
+outbound_deliveries,7,delivery_status,str,False,False,,0,0.0,2,False,Delivered | In Transit,
+outbound_delivery_items,1,obd_item_id,str,True,False,,0,0.0,23464,False,OBI0000001 | OBI0000002 | OBI0000003,
+outbound_delivery_items,2,obd_id,str,False,True,outbound_deliveries.obd_id,0,0.0,23464,False,OBD0000001 | OBD0000002 | OBD0000003,
+outbound_delivery_items,3,sales_order_item_id,str,False,True,sales_order_items.sales_order_item_id,0,0.0,14168,False,SOI0000007 | SOI0000003 | SOI0000004,
+outbound_delivery_items,4,product_id,str,False,True,products.product_id,0,0.0,60,False,PRD004 | PRD025 | PRD011,Finished product identifier.
+outbound_delivery_items,5,dispatched_quantity,int64,False,False,,0,0.0,726,False,396 | 2 | 457,Quantity issued for outbound delivery.
+outbound_delivery_items,6,unit_of_measure,str,False,False,,0,0.0,1,False,PCS,Measurement unit associated with the quantity.
+outbound_delivery_items,7,unit_cost_lkr,float64,False,False,,0,0.0,22779,False,1808.522727 | 1733.29 | 1278.257171,
+outbound_delivery_items,8,cogs_lkr,float64,False,False,,0,0.0,23401,False,716175.0 | 3466.58 | 584163.53,Cost of goods sold in LKR.
+shipments,1,shipment_id,str,True,False,,0,0.0,23464,False,SHP0000001 | SHP0000002 | SHP0000003,
+shipments,2,obd_id,str,False,True,outbound_deliveries.obd_id,0,0.0,23464,False,OBD0000001 | OBD0000002 | OBD0000003,
+shipments,3,transport_mode,str,False,False,,0,0.0,3,False,Road | Air | Sea,
+shipments,4,destination_country,str,False,False,,0,0.0,8,False,Sri Lanka | Germany | United Kingdom,
+shipments,5,shipment_date,str,False,False,,0,0.0,783,False,2023-01-02 | 2023-01-03 | 2023-01-04,
+shipments,6,expected_arrival_date,str,False,False,,0,0.0,1119,False,2023-01-05 | 2023-01-03 | 2023-01-04,
+shipments,7,actual_arrival_date,str,False,False,,313,1.334,1094,True,2023-01-05 | 2023-01-10 | 2023-01-03,
+shipments,8,freight_cost_lkr,float64,False,False,,0,0.0,23322,False,10279.4 | 39.47 | 11932.98,
+shipments,9,shipment_status,str,False,False,,0,0.0,2,False,Delivered | In Transit,
+sales_invoices,1,invoice_id,str,True,False,,0,0.0,23464,False,INV0000001 | INV0000002 | INV0000003,
+sales_invoices,2,obd_id,str,False,True,outbound_deliveries.obd_id,0,0.0,23464,False,OBD0000001 | OBD0000002 | OBD0000003,
+sales_invoices,3,so_id,str,False,True,sales_orders.so_id,0,0.0,14168,False,SO0000007 | SO0000003 | SO0000004,
+sales_invoices,4,customer_id,str,False,True,customers.customer_id,0,0.0,100,False,CUS023 | CUS064 | CUS002,Customer identifier.
+sales_invoices,5,invoice_date,str,False,False,,0,0.0,783,False,2023-01-02 | 2023-01-03 | 2023-01-04,
+sales_invoices,6,payment_due_date,str,False,False,,0,0.0,1128,False,2023-03-03 | 2023-02-01 | 2023-01-17,
+sales_invoices,7,currency,str,False,False,,0,0.0,6,False,LKR | EUR | GBP,
+sales_invoices,8,exchange_rate,float64,False,False,,0,0.0,3619,False,1.0 | 386.737117 | 441.828586,LKR equivalent of one unit of transaction currency.
+sales_invoices,9,invoiced_quantity,int64,False,False,,0,0.0,726,False,396 | 2 | 457,
+sales_invoices,10,invoice_amount,float64,False,False,,0,0.0,22912,False,1936049.15 | 9778.03 | 961775.69,
+sales_invoices,11,revenue_lkr,float64,False,False,,0,0.0,23442,False,1936049.15 | 9778.03 | 961775.69,Recognized invoice revenue in LKR.
+sales_invoices,12,cogs_lkr,float64,False,False,,0,0.0,23401,False,716175.0 | 3466.58 | 584163.53,Cost of goods sold in LKR.
+sales_invoices,13,gross_profit_lkr,float64,False,False,,0,0.0,23446,False,1219874.15 | 6311.45 | 377612.16,Invoice revenue less cost of goods sold.
+sales_invoices,14,invoice_status,str,False,False,,0,0.0,1,False,Issued,
+department_budgets,1,budget_id,str,True,False,,0,0.0,1296,False,BUD000001 | BUD000002 | BUD000003,
+department_budgets,2,factory_id,str,False,True,factories.factory_id,0,0.0,3,False,FAC001 | FAC002 | FAC003,Unique factory identifier or factory reference.
+department_budgets,3,department,str,False,False,,0,0.0,6,False,Administration | Human Resources | Information Technology,
+department_budgets,4,expense_category,str,False,False,,0,0.0,12,False,Administrative Salaries | Office Expenses | Recruitment,
+department_budgets,5,budget_month,str,False,False,,0,0.0,36,False,2023-01-01 | 2023-02-01 | 2023-03-01,
+department_budgets,6,fiscal_year,int64,False,False,,0,0.0,3,False,2023 | 2024 | 2025,
+department_budgets,7,budget_amount_lkr,float64,False,False,,0,0.0,108,False,879278.83 | 940828.35 | 1006686.33,Approved departmental budget in LKR.
+department_budgets,8,currency,str,False,False,,0,0.0,1,False,LKR,
+department_budgets,9,budget_version,str,False,False,,0,0.0,1,False,Original,
+department_budgets,10,budget_status,str,False,False,,0,0.0,1,False,Approved,
+operating_expenses,1,expense_id,str,True,False,,0,0.0,1296,False,EXP000001 | EXP000002 | EXP000003,
+operating_expenses,2,budget_id,str,False,True,department_budgets.budget_id,0,0.0,1296,False,BUD000001 | BUD000002 | BUD000003,
+operating_expenses,3,factory_id,str,False,True,factories.factory_id,0,0.0,3,False,FAC001 | FAC002 | FAC003,Unique factory identifier or factory reference.
+operating_expenses,4,department,str,False,False,,0,0.0,6,False,Administration | Human Resources | Information Technology,
+operating_expenses,5,expense_category,str,False,False,,0,0.0,12,False,Administrative Salaries | Office Expenses | Recruitment,
+operating_expenses,6,expense_date,str,False,False,,0,0.0,36,False,2023-01-31 | 2023-02-28 | 2023-03-31,
+operating_expenses,7,expense_amount_lkr,float64,False,False,,0,0.0,1296,False,813638.98 | 1011431.52 | 763040.59,Actual departmental operating expense in LKR.
+operating_expenses,8,currency,str,False,False,,0,0.0,1,False,LKR,
+operating_expenses,9,expense_status,str,False,False,,0,0.0,1,False,Posted,

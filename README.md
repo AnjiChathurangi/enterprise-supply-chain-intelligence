@@ -36,6 +36,33 @@ This project addresses these challenges through centralized data management, aut
 - Financial performance
 - Demand forecasting and inventory optimization
 
+## ERP Dataset
+
+The platform uses a reproducible synthetic ERP dataset representing
+three years of operations at IM Apparel Manufacturing.
+
+| Metric | Value |
+|---|---:|
+| Simulation period | 2023–2025 |
+| Calendar days | 1,096 |
+| Manufacturing factories | 3 |
+| Warehouses | 6 |
+| Production lines | 15 |
+| ERP tables | 33 |
+| Total records | 618,090 |
+| Purchase orders | 9,519 |
+| Production orders | 11,745 |
+| Sales orders | 17,038 |
+| Automated tests passed | 87 |
+| Dataset integrity checks passed | 117 |
+
+The dataset is generated through interconnected business process
+simulation, with chronological transaction processing, shared
+inventory balances and automated reconciliation.
+
+For implementation details, see
+[ERP Data Architecture and Generation](docs/erp_data_generation.md).
+
 ## Planned Technology Stack
 
 | Category | Technologies |

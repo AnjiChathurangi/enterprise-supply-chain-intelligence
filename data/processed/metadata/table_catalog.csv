@@ -1,0 +1,34 @@
+table_name,business_domain,table_grain,primary_key,record_count,column_count,memory_mb
+factories,Master Data,One manufacturing factory,factory_id,3,6,0.001
+warehouses,Master Data,One warehouse,warehouse_id,6,6,0.002
+production_lines,Master Data,One manufacturing production line,line_id,15,9,0.004
+suppliers,Master Data,One material supplier,supplier_id,40,11,0.017
+customers,Master Data,One customer,customer_id,100,9,0.041
+products,Master Data,One finished product SKU,product_id,60,13,0.023
+materials,Master Data,One raw material SKU,material_id,80,9,0.028
+supplier_materials,Master Data,One supplier-material sourcing relationship,supplier_material_id,237,10,0.069
+bill_of_materials,Master Data,One material component of a finished product BOM,bom_id,330,10,0.099
+exchange_rates,Finance,One currency exchange rate per calendar day,exchange_rate_id,6576,6,1.863
+inventory_policies,Inventory,One material replenishment policy per warehouse,policy_id,240,16,0.105
+inventory_movements,Inventory,One inventory movement,movement_id,113027,16,62.953
+inventory_snapshots,Inventory,One warehouse-item balance per snapshot date,snapshot_id,75735,8,22.286
+purchase_requisitions,Procurement,One material purchase requisition,pr_id,9519,8,3.886
+purchase_orders,Procurement,One purchase order header,po_id,9519,11,3.876
+purchase_order_items,Procurement,One purchase order line item,po_item_id,9519,15,3.733
+inbound_deliveries,Procurement,One inbound material delivery,ibd_id,11211,8,4.929
+goods_receipts,Procurement,One goods receipt header,grn_id,11211,5,3.186
+goods_receipt_items,Procurement,One received material line item,grn_item_id,11211,11,3.542
+production_plans,Production,One planned production assignment,plan_id,11745,8,3.999
+production_orders,Production,One manufacturing production order,production_order_id,11745,17,5.491
+material_consumption,Production,One material consumption record per production order,consumption_id,66208,9,22.867
+production_operations,Production,One production operation record,operation_id,11745,16,4.38
+quality_inspections,Quality,One material or production quality inspection,inspection_id,22953,13,12.18
+quality_defects,Quality,One defect classification record,defect_id,104531,5,24.23
+sales_orders,Sales,One customer sales order,so_id,17038,10,6.048
+sales_order_items,Sales,One sales order line item,sales_order_item_id,17038,14,5.739
+outbound_deliveries,Logistics,One outbound delivery,obd_id,23464,7,8.996
+outbound_delivery_items,Logistics,One dispatched sales order line item,obd_item_id,23464,8,6.892
+shipments,Logistics,One customer shipment,shipment_id,23464,9,10.585
+sales_invoices,Sales,One sales invoice,invoice_id,23464,14,11.278
+department_budgets,Finance,One factory-department-category monthly budget,budget_id,1296,10,0.598
+operating_expenses,Finance,One factory-department-category monthly expense,expense_id,1296,9,0.586

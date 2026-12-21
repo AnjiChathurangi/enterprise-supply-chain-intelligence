@@ -38,3 +38,7 @@ obj/
 # Operating system
 .DS_Store
 Thumbs.db
+
+# Reproducible ERP source datasets
+data/raw/master/*.csv
+data/raw/transactions/*.csv
