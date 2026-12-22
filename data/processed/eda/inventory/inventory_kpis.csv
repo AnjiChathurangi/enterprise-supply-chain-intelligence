@@ -1,0 +1,11 @@
+metric,value
+total_inventory_value_lkr,146906519.32999998
+raw_material_inventory_value_lkr,146906519.32999998
+finished_goods_inventory_value_lkr,0.0
+active_material_warehouse_policies,225.0
+stockout_positions,17.0
+below_safety_stock_positions,29.0
+excess_stock_positions,0.0
+replenishment_required_positions,0.0
+excess_inventory_value_lkr,0.0
+recommended_order_value_lkr,0.0

@@ -1,0 +1,18 @@
+table_name,issue_type,action,issue_count
+customers,lowercase,Corrected,8
+customers,missing,Imputed Unknown,3
+goods_receipt_items,duplicate_record,Removed Duplicate,34
+goods_receipt_items,negative,Recovered,11
+inventory_movements,duplicate_record,Removed Duplicate,226
+materials,lowercase,Corrected,4
+products,missing,Imputed Unknown,2
+purchase_orders,date_format,Corrected,190
+purchase_orders,duplicate_record,Removed Duplicate,48
+purchase_orders,orphan_key,Recovered,10
+purchase_orders,whitespace,Corrected,95
+sales_order_items,negative,Recovered,17
+sales_orders,date_format,Corrected,341
+sales_orders,duplicate_record,Removed Duplicate,85
+shipments,invalid_category,Quarantined,47
+suppliers,missing,Imputed Unknown,2
+suppliers,whitespace,Corrected,4

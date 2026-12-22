@@ -1,0 +1,5 @@
+check_name,failed_records,status
+Unique shipment per outbound delivery,0,PASS
+Outbound deliveries without shipments,0,PASS
+Unique invoice per outbound delivery,0,PASS
+Outbound deliveries without invoices,0,PASS

@@ -1,0 +1,5 @@
+table_name,column_name,difference_type,affected_records
+suppliers,country,Value Difference,2
+customers,customer_segment,Value Difference,3
+products,product_category,Value Difference,2
+shipments,transport_mode,Value Difference,47

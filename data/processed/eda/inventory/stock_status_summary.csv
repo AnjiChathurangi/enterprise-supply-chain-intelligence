@@ -1,0 +1,4 @@
+stock_status,material_positions,inventory_value_lkr,excess_value_lkr
+Below Safety Stock,29,990522.83,0.0
+Normal,179,145915996.5,0.0
+Stockout,17,0.0,0.0

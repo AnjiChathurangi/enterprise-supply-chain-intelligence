@@ -1,0 +1,12 @@
+{
+    "tables": 33,
+    "validated_records": 618090,
+    "shipments_released": 47,
+    "integrity_checks": 117,
+    "integrity_failures": 0,
+    "coverage_checks": 4,
+    "coverage_failures": 0,
+    "remaining_profile_issues": 0,
+    "record_count_reconciled": true,
+    "readiness_status": "READY"
+}

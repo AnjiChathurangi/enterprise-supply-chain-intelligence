@@ -39,6 +39,12 @@ obj/
 .DS_Store
 Thumbs.db
 
-# Reproducible ERP source datasets
+# Generated ERP datasets
 data/raw/master/*.csv
 data/raw/transactions/*.csv
+data/raw/extracts/*.csv
+
+# Generated intermediate datasets
+data/processed/cleaned/*.csv
+data/processed/quarantine/*.csv
+data/processed/validated/*.csv

@@ -1,0 +1,14 @@
+metric,value
+purchase_orders,9519.0
+active_suppliers,40.0
+procurement_commitment_lkr,8366213889.98
+received_material_value_lkr,8185693556.2300005
+accepted_material_value_lkr,7943102329.219999
+rejected_material_value_lkr,242591227.01
+outstanding_order_value_lkr,180520317.92
+inbound_deliveries,11211.0
+on_time_delivery_pct,70.96601552047098
+average_lead_time_days,21.366069039336367
+average_late_delay_days,7.378494623655914
+rejection_value_pct,2.963600156096336
+po_fulfillment_pct,97.94096018489337

@@ -1,0 +1,101 @@
+customer_id,customer_name,country,market_type,last_purchase_date,frequency,monetary_lkr,recency_days,r_score,f_score,m_score,rfm_score,rfm_segment,analysis_date
+CUS001,Ryan PLC Apparel,Netherlands,Export,2025-12-17,35,46235369.95,14,2,3,3,233,Low Engagement,2025-12-31
+CUS002,George Group Apparel,Sri Lanka,Domestic,2025-12-24,72,82943939.45,7,2,5,5,255,At Risk,2025-12-31
+CUS003,Rodriguez LLC Apparel,Sri Lanka,Domestic,2025-12-29,28,42171509.27,2,3,2,3,323,Regular,2025-12-31
+CUS004,Allen-Allen Apparel,United Kingdom,Export,2025-12-29,64,78322457.91,2,3,4,4,344,Loyal,2025-12-31
+CUS005,"Arroyo, Miller and Tucker Apparel",France,Export,2025-12-15,38,44851658.48,16,1,3,3,133,Low Engagement,2025-12-31
+CUS006,Spence PLC Apparel,United States,Export,2025-12-30,84,110373050.97,1,4,5,5,455,Champions,2025-12-31
+CUS007,Anderson Group Apparel,United States,Export,2025-12-26,52,63491121.74,5,3,4,4,344,Loyal,2025-12-31
+CUS008,"Martin, Rose and Obrien Apparel",United Kingdom,Export,2025-12-31,43,50386828.92,0,5,3,3,533,Regular,2025-12-31
+CUS009,Hickman Ltd Apparel,United Kingdom,Export,2025-12-31,133,149801252.94,0,5,5,5,555,Champions,2025-12-31
+CUS010,"Harris, Collins and Carney Apparel",Netherlands,Export,2025-11-05,32,36598351.92,56,1,2,2,122,Low Engagement,2025-12-31
+CUS011,"Brooks, Lam and Hayes Apparel",Sri Lanka,Domestic,2025-12-19,32,34967564.230000004,12,2,2,2,222,Low Engagement,2025-12-31
+CUS012,Walker LLC Apparel,Canada,Export,2025-12-26,16,23571366.220000003,5,3,1,1,311,Regular,2025-12-31
+CUS013,Chapman and Sons Apparel,Australia,Export,2025-12-23,31,38752080.37,8,2,2,3,223,Low Engagement,2025-12-31
+CUS014,"Robinson, Jones and Welch Apparel",United States,Export,2025-11-20,11,13851365.83,41,1,1,1,111,Low Engagement,2025-12-31
+CUS015,Jones Inc Apparel,United Kingdom,Export,2025-12-02,17,22584923.44,29,1,1,1,111,Low Engagement,2025-12-31
+CUS016,Jones-Young Apparel,France,Export,2025-11-26,22,16655518.3,35,1,2,1,121,Low Engagement,2025-12-31
+CUS017,"Washington, Ryan and Cummings Apparel",United Kingdom,Export,2025-12-31,135,168239865.5,0,5,5,5,555,Champions,2025-12-31
+CUS018,"Johnston, Sanchez and Kennedy Apparel",United States,Export,2025-12-29,50,41958916.88,2,3,4,3,343,Loyal,2025-12-31
+CUS019,Lee-Davis Apparel,United States,Export,2025-12-31,16,23788897.48,0,5,1,1,511,Promising,2025-12-31
+CUS020,Gomez-Jenkins Apparel,Sri Lanka,Domestic,2025-12-17,26,25233415.03,14,2,2,2,222,Low Engagement,2025-12-31
+CUS021,"Brown, Valdez and Lucas Apparel",United Kingdom,Export,2025-12-30,47,52013923.99,1,4,4,3,443,Loyal,2025-12-31
+CUS022,Powell LLC Apparel,United States,Export,2025-12-15,25,36000738.14,16,1,2,2,122,Low Engagement,2025-12-31
+CUS023,Wright and Sons Apparel,Sri Lanka,Domestic,2025-12-31,232,279841120.9,0,5,5,5,555,Champions,2025-12-31
+CUS024,"West, Henderson and Ramirez Apparel",United States,Export,2025-12-17,25,37897354.68,14,2,2,2,222,Low Engagement,2025-12-31
+CUS025,Baxter Inc Apparel,United States,Export,2025-12-31,23,28595392.17,0,5,2,2,522,Promising,2025-12-31
+CUS026,Morton-Chase Apparel,Canada,Export,2025-12-08,12,12566151.33,23,1,1,1,111,Low Engagement,2025-12-31
+CUS027,Williams PLC Apparel,Canada,Export,2025-12-31,23,24920587.31,0,5,2,2,522,Promising,2025-12-31
+CUS028,Novak and Sons Apparel,Canada,Export,2025-12-24,35,46233010.980000004,7,2,3,3,233,Low Engagement,2025-12-31
+CUS029,Russell Group Apparel,Sri Lanka,Domestic,2025-12-26,50,62428331.53,5,3,4,4,344,Loyal,2025-12-31
+CUS030,Hancock Inc Apparel,Australia,Export,2025-12-31,50,63241352.58,0,5,4,4,544,Champions,2025-12-31
+CUS031,Gray Group Apparel,United States,Export,2025-12-23,21,26757589.75,8,2,2,2,222,Low Engagement,2025-12-31
+CUS032,House-Glover Apparel,United Kingdom,Export,2025-12-30,68,85134963.81,1,4,5,5,455,Champions,2025-12-31
+CUS033,Henderson-Bernard Apparel,United States,Export,2025-12-15,33,36093092.99,16,1,3,2,132,Low Engagement,2025-12-31
+CUS034,"Stanley, Tucker and Lee Apparel",United States,Export,2025-12-29,136,141482009.7,2,3,5,5,355,Loyal,2025-12-31
+CUS035,Novak PLC Apparel,United States,Export,2025-12-29,125,135209040.39,2,3,5,5,355,Loyal,2025-12-31
+CUS036,"Daniels, Adkins and Brown Apparel",Germany,Export,2025-12-29,44,54374350.78,2,3,3,4,334,Regular,2025-12-31
+CUS037,"Woods, Calhoun and Schmidt Apparel",United States,Export,2025-12-15,19,19576246.19,16,1,1,1,111,Low Engagement,2025-12-31
+CUS038,Yu Inc Apparel,Germany,Export,2025-12-25,84,98773929.88,6,3,5,5,355,Loyal,2025-12-31
+CUS039,Jones Inc Apparel,Sri Lanka,Domestic,2025-12-31,67,77686025.63,0,5,4,4,544,Champions,2025-12-31
+CUS040,"Hensley, Powell and David Apparel",Netherlands,Export,2025-12-29,31,41673641.62,2,3,2,3,323,Regular,2025-12-31
+CUS041,"Sanchez, Wheeler and Harvey Apparel",United Kingdom,Export,2025-12-23,40,50766301.37,8,2,3,3,233,Low Engagement,2025-12-31
+CUS042,Sandoval-Cunningham Apparel,Netherlands,Export,2025-12-30,28,32574700.86,1,4,2,2,422,Promising,2025-12-31
+CUS043,Donovan-Harris Apparel,Germany,Export,2025-12-31,72,85220051.95,0,5,5,5,555,Champions,2025-12-31
+CUS044,"Edwards, Baker and Anderson Apparel",United Kingdom,Export,2025-12-25,39,53842125.63,6,3,3,4,334,Regular,2025-12-31
+CUS045,"Evans, Stewart and Walton Apparel",Canada,Export,2025-12-01,11,17092313.4,30,1,1,1,111,Low Engagement,2025-12-31
+CUS046,Smith PLC Apparel,Netherlands,Export,2025-12-24,97,123626990.36,7,2,5,5,255,At Risk,2025-12-31
+CUS047,"Ferrell, Jones and Lewis Apparel",Germany,Export,2025-12-22,32,41236241.84,9,2,2,3,223,Low Engagement,2025-12-31
+CUS048,Anderson-Bailey Apparel,Germany,Export,2025-12-31,51,50794708.7,0,5,4,3,543,Loyal,2025-12-31
+CUS049,Suarez LLC Apparel,United States,Export,2025-12-30,34,33600297.05,1,4,3,2,432,Regular,2025-12-31
+CUS050,Moore-Bass Apparel,United States,Export,2025-10-21,25,37834604.29,71,1,2,2,122,Low Engagement,2025-12-31
+CUS051,"Turner, Riggs and Roman Apparel",United States,Export,2025-12-29,21,21852622.06,2,3,2,1,321,Regular,2025-12-31
+CUS052,"Smith, Montoya and Evans Apparel",Netherlands,Export,2025-12-05,39,48051966.22,26,1,3,3,133,Low Engagement,2025-12-31
+CUS053,"Garcia, Humphrey and Baker Apparel",Netherlands,Export,2025-12-31,69,85476788.65,0,5,5,5,555,Champions,2025-12-31
+CUS054,Newton and Sons Apparel,Sri Lanka,Domestic,2025-11-19,13,13843411.68,42,1,1,1,111,Low Engagement,2025-12-31
+CUS055,Campbell-Clark Apparel,United Kingdom,Export,2025-12-18,50,49674530.23,13,2,4,3,243,At Risk,2025-12-31
+CUS056,Harris-Walters Apparel,United Kingdom,Export,2025-10-28,14,18344417.42,64,1,1,1,111,Low Engagement,2025-12-31
+CUS057,Wagner-King Apparel,United Kingdom,Export,2025-12-22,58,66073810.15,9,2,4,4,244,At Risk,2025-12-31
+CUS058,Davis Group Apparel,Canada,Export,2025-12-31,39,39307242.37,0,5,3,3,533,Regular,2025-12-31
+CUS059,Williams-Cook Apparel,United States,Export,2025-12-26,60,75408687.32000001,5,3,4,4,344,Loyal,2025-12-31
+CUS060,Walsh LLC Apparel,Netherlands,Export,2025-12-31,74,84013872.56,0,5,5,5,555,Champions,2025-12-31
+CUS061,Figueroa PLC Apparel,Australia,Export,2025-12-10,18,23056349.64,21,1,1,1,111,Low Engagement,2025-12-31
+CUS062,"Patterson, Smith and Jones Apparel",Sri Lanka,Domestic,2025-12-30,34,35426153.21,1,4,3,2,432,Regular,2025-12-31
+CUS063,"Mckee, Gardner and Davenport Apparel",Germany,Export,2025-12-25,45,58359220.88,6,3,4,4,344,Loyal,2025-12-31
+CUS064,"Tran, Jordan and Williams Apparel",Sri Lanka,Domestic,2025-11-24,20,28588665.88,37,1,1,2,112,Low Engagement,2025-12-31
+CUS065,Nolan-Flynn Apparel,Canada,Export,2025-12-30,60,64034518.519999996,1,4,4,4,444,Champions,2025-12-31
+CUS066,Nolan and Sons Apparel,Australia,Export,2025-12-31,109,118328280.49,0,5,5,5,555,Champions,2025-12-31
+CUS067,"Wright, Garcia and Deleon Apparel",Sri Lanka,Domestic,2025-12-31,92,122007575.61,0,5,5,5,555,Champions,2025-12-31
+CUS068,Dickson-Brady Apparel,Germany,Export,2025-12-24,17,21902110.34,7,2,1,1,211,Low Engagement,2025-12-31
+CUS069,Hancock and Sons Apparel,United States,Export,2025-12-29,66,70536556.75,2,3,4,4,344,Loyal,2025-12-31
+CUS070,Johnson-Doyle Apparel,Netherlands,Export,2025-11-28,20,24101503.73,33,1,1,2,112,Low Engagement,2025-12-31
+CUS071,Patton-Jenkins Apparel,Sri Lanka,Domestic,2025-12-31,13,14838587.8,0,5,1,1,511,Promising,2025-12-31
+CUS072,"Shields, Cochran and Adams Apparel",United States,Export,2025-12-29,16,19325610.33,2,3,1,1,311,Regular,2025-12-31
+CUS073,"Rodriguez, Brennan and Garrison Apparel",United Kingdom,Export,2025-12-15,32,39095872.89,16,1,2,3,123,Low Engagement,2025-12-31
+CUS074,Gonzalez Group Apparel,United Kingdom,Export,2025-12-30,35,52407850.0,1,4,3,3,433,Regular,2025-12-31
+CUS075,Torres-Pope Apparel,United Kingdom,Export,2025-12-26,31,36123801.67,5,3,2,2,322,Regular,2025-12-31
+CUS076,Walker Ltd Apparel,Netherlands,Export,2025-12-29,44,61766232.68,2,3,3,4,334,Regular,2025-12-31
+CUS077,Ross LLC Apparel,United Kingdom,Export,2025-12-31,51,69497728.08,0,5,4,4,544,Champions,2025-12-31
+CUS078,Rasmussen LLC Apparel,United States,Export,2025-12-29,43,45361222.47,2,3,3,3,333,Regular,2025-12-31
+CUS079,May-Ross Apparel,Germany,Export,2025-12-31,21,23413769.81,0,5,2,1,521,Promising,2025-12-31
+CUS080,"Rivera, Johnson and Wiley Apparel",United States,Export,2025-12-31,39,43388141.39,0,5,3,3,533,Regular,2025-12-31
+CUS081,White-Estes Apparel,United Kingdom,Export,2025-12-24,81,99045877.25,7,2,5,5,255,At Risk,2025-12-31
+CUS082,Johnson-Carlson Apparel,United Kingdom,Export,2025-12-25,33,26727351.96,6,3,3,2,332,Regular,2025-12-31
+CUS083,Chandler-Edwards Apparel,Germany,Export,2025-11-26,28,37591003.38,35,1,2,2,122,Low Engagement,2025-12-31
+CUS084,"Joyce, Wilson and Lam Apparel",United Kingdom,Export,2025-12-31,205,248828979.23,0,5,5,5,555,Champions,2025-12-31
+CUS085,Scott Ltd Apparel,United Kingdom,Export,2025-12-26,39,60940292.34,5,3,3,4,334,Regular,2025-12-31
+CUS086,Smith-Frost Apparel,Australia,Export,2025-12-30,36,37180501.88,1,4,3,2,432,Regular,2025-12-31
+CUS087,"Mcdaniel, Bentley and Mclaughlin Apparel",United States,Export,2025-12-11,52,54793553.66,20,1,4,4,144,At Risk,2025-12-31
+CUS088,Diaz Inc Apparel,Canada,Export,2025-12-29,52,56343946.55,2,3,4,4,344,Loyal,2025-12-31
+CUS089,"Mccall, Hanson and Alvarado Apparel",United States,Export,2025-12-31,9,9229382.58,0,5,1,1,511,Promising,2025-12-31
+CUS090,Cortez LLC Apparel,Sri Lanka,Domestic,2025-12-31,81,98883471.92,0,5,5,5,555,Champions,2025-12-31
+CUS091,"Parker, Ortiz and Powell Apparel",United States,Export,2025-12-24,20,22087950.189999998,7,2,1,1,211,Low Engagement,2025-12-31
+CUS092,Spencer-Lee Apparel,United States,Export,2025-12-30,52,56258453.89,1,4,4,4,444,Champions,2025-12-31
+CUS093,"Bentley, Byrd and Orr Apparel",United States,Export,2025-10-14,18,15180022.61,78,1,1,1,111,Low Engagement,2025-12-31
+CUS094,"Carroll, Sullivan and Bass Apparel",United States,Export,2025-12-31,73,83127036.77,0,5,5,5,555,Champions,2025-12-31
+CUS095,Mitchell-Jordan Apparel,United Kingdom,Export,2025-12-19,34,41651432.26,12,2,3,3,233,Low Engagement,2025-12-31
+CUS096,"Lawson, Morris and Ramos Apparel",Canada,Export,2025-12-19,21,20227631.59,12,2,2,1,221,Low Engagement,2025-12-31
+CUS097,"Lewis, Kennedy and Santana Apparel",Netherlands,Export,2025-12-30,110,144814790.3,1,4,5,5,455,Champions,2025-12-31
+CUS098,"Jackson, Miller and Robertson Apparel",United States,Export,2025-12-19,60,66770364.519999996,12,2,4,4,244,At Risk,2025-12-31
+CUS099,"Harvey, Davis and Crane Apparel",United Kingdom,Export,2025-11-28,27,31955017.34,33,1,2,2,122,Low Engagement,2025-12-31
+CUS100,Chambers and Sons Apparel,Australia,Export,2025-12-31,65,71234052.46,0,5,4,4,544,Champions,2025-12-31

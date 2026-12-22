@@ -1,0 +1,4 @@
+otif_status,order_count,ordered_quantity,delivered_quantity,overdue_quantity
+Fail,12844,3775174,3044276,730898
+Not Yet Due,578,164958,0,0
+Pass,3616,1017334,1017334,0

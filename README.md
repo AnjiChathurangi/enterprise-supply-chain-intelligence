@@ -133,9 +133,48 @@ All company information, customer records, supplier records and operational tran
 
 The ERP data model is inspired by enterprise business processes and does not represent a direct connection to a production SAP system.
 
-## Project Status
+## Data Quality and Exploratory Analysis
 
-Under development.
+The platform includes an automated data quality framework
+for profiling, cleaning, recovery and validation of ERP data.
+
+### Data Quality Results
+
+| Metric | Result |
+|---|---:|
+| ERP tables | 33 |
+| Original records | 618,090 |
+| Source extract records | 618,483 |
+| Injected data quality issues | 1,127 |
+| Detected issues | 1,127 |
+| Controlled detection precision | 100% |
+| Controlled detection recall | 100% |
+| Validated records | 618,090 |
+
+### Analytical Domains
+
+- Procurement and supplier performance
+- Inventory management and ABC classification
+- Production, OEE and quality performance
+- Sales, customer and logistics performance
+- Finance and profitability
+
+### Selected Business Results
+
+| KPI | Result |
+|---|---:|
+| Total revenue | LKR 16.33 billion |
+| Operating profit | LKR 6.72 billion |
+| Gross margin | 44.87% |
+| Operating margin | 41.14% |
+| Overall Equipment Effectiveness | 58.80% |
+| Order OTIF | 21.97% |
+| Dispatch fulfillment | 83.10% |
+
+### Documentation
+
+- [Data Quality and EDA](docs/data_quality_and_eda.md)
+- [Business Insights](docs/business_insights.md)
 
 ## Author
 

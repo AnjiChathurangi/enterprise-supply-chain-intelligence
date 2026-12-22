@@ -1,0 +1,3 @@
+market_type,invoice_count,customer_count,invoiced_quantity,revenue_lkr,cogs_lkr,gross_profit_lkr,gross_margin_pct
+Domestic,3549,13,646071,2594672243.93,1417232859.72,1177439384.21,45.37911818976414
+Export,19915,87,3473829,13732132964.08,7583326784.09,6148806179.99,44.77677427151206
