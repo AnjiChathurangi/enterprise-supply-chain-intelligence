@@ -130,6 +130,25 @@ def assert_close(actual, expected, tolerance=TOLERANCE):
     ) <= tolerance
 
 
+def calculate_expected_oee(
+    ideal_production_minutes,
+    planned_minutes,
+    accepted_quantity,
+    produced_quantity,
+):
+    """Calculate enterprise OEE from additive metrics."""
+
+    if planned_minutes == 0 or produced_quantity == 0:
+        return None
+
+    return (
+        Decimal(str(ideal_production_minutes))
+        / Decimal(str(planned_minutes))
+        * Decimal(str(accepted_quantity))
+        / Decimal(str(produced_quantity))
+        * Decimal("100")
+    )
+
 def group_rows(rows, *columns):
 
     groups = defaultdict(list)
@@ -596,11 +615,16 @@ def test_production_line_ranking(query_results):
                 scores.index(row["oee_pct"]) + 1
             )
 
+            expected = calculate_expected_oee(
+                row["ideal_production_minutes"],
+                row["total_planned_minutes"],
+                row["total_accepted_quantity"],
+                row["total_produced_quantity"],
+            )
+
             assert_close(
                 row["oee_pct"],
-                row["productive_ideal_minutes"]
-                * 100
-                / row["total_planned_minutes"],
+                expected,
             )
 
 
@@ -916,11 +940,16 @@ def test_rolling_factory_oee(query_results):
 
         for index, row in enumerate(records):
 
+            expected_monthly = calculate_expected_oee(
+                row["ideal_production_minutes"],
+                row["planned_minutes"],
+                row["accepted_quantity"],
+                row["produced_quantity"],
+            )
+
             assert_close(
                 row["monthly_oee_pct"],
-                row["productive_ideal_minutes"]
-                * 100
-                / row["planned_minutes"],
+                expected_monthly,
             )
 
             if index < 2:
@@ -934,20 +963,28 @@ def test_rolling_factory_oee(query_results):
 
                 window = records[index - 2:index + 1]
 
-                expected = (
+                expected_rolling = calculate_expected_oee(
                     sum(
-                        r["productive_ideal_minutes"]
+                        r["ideal_production_minutes"]
                         for r in window
-                    ) * 100
-                    / sum(
+                    ),
+                    sum(
                         r["planned_minutes"]
                         for r in window
-                    )
+                    ),
+                    sum(
+                        r["accepted_quantity"]
+                        for r in window
+                    ),
+                    sum(
+                        r["produced_quantity"]
+                        for r in window
+                    ),
                 )
 
                 assert_close(
                     row["rolling_3_month_oee_pct"],
-                    expected,
+                    expected_rolling,
                 )
 
 

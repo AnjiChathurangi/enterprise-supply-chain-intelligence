@@ -398,9 +398,19 @@ RETURN
             lm.produced_quantity
         ) AS quality_pct,
 
-        reporting.fn_safe_percentage(
-            lm.productive_ideal_minutes,
-            lm.planned_minutes
+        CAST(
+            (
+                CAST(lm.ideal_production_minutes AS FLOAT)
+                / NULLIF(lm.planned_minutes, 0)
+            )
+            *
+            (
+                CAST(lm.accepted_quantity AS FLOAT)
+                / NULLIF(lm.produced_quantity, 0)
+            )
+            * 100.0
+
+            AS DECIMAL(19, 6)
         ) AS oee_pct,
 
         reporting.fn_safe_percentage(

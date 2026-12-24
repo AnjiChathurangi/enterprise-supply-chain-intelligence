@@ -599,17 +599,35 @@ def test_production_cost_reconciliation(
 def test_production_oee_reconciliation(
     production_results,
 ):
+    """Validate the standardized enterprise OEE formula."""
 
     for row in production_results:
 
         assert 0 <= row["oee_pct"] <= 100
 
+        expected = (
+            Decimal(str(row["ideal_production_minutes"]))
+            / Decimal(str(row["planned_minutes"]))
+            * Decimal(str(row["accepted_quantity"]))
+            / Decimal(str(row["produced_quantity"]))
+            * Decimal("100")
+        )
+
         assert_close(
             row["oee_pct"],
+            expected,
+        )
 
-            row["productive_ideal_minutes"]
-            * 100
-            / row["planned_minutes"],
+        component_oee = (
+            Decimal(str(row["availability_pct"]))
+            * Decimal(str(row["performance_pct"]))
+            * Decimal(str(row["quality_pct"]))
+            / Decimal("10000")
+        )
+
+        assert_close(
+            row["oee_pct"],
+            component_oee,
         )
 
 

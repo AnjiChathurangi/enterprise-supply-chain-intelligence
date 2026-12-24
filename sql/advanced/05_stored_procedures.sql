@@ -406,9 +406,18 @@ BEGIN
         ) AS quality_pct,
 
         CAST(
-            lm.productive_ideal_minutes * 100.0
-            / NULLIF(lm.planned_minutes, 0)
-            AS DECIMAL(12, 4)
+            (
+                CAST(lm.ideal_production_minutes AS FLOAT)
+                / NULLIF(lm.planned_minutes, 0)
+            )
+            *
+            (
+                CAST(lm.accepted_quantity AS FLOAT)
+                / NULLIF(lm.produced_quantity, 0)
+            )
+            * 100.0
+
+            AS DECIMAL(19, 6)
         ) AS oee_pct,
 
         CAST(

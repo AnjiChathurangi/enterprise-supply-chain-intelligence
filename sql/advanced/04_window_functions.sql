@@ -77,13 +77,12 @@ ORDER BY
     sr.selection_rank;
 GO
 
-
 -- =============================================
 -- Q23: Production line OEE ranking
 -- =============================================
 
-WITH LinePerformance AS (
-
+WITH LineMetrics AS
+(
     SELECT
         po.factory_id,
         po.line_id,
@@ -94,82 +93,131 @@ WITH LinePerformance AS (
         SUM(op.operating_minutes)
             AS total_operating_minutes,
 
-        SUM(CAST(op.produced_quantity AS BIGINT))
-            AS total_produced_quantity,
-
-        SUM(CAST(op.accepted_quantity AS BIGINT))
-            AS total_accepted_quantity,
+        SUM(
+            op.ideal_cycle_time_minutes
+            * op.produced_quantity
+        ) AS ideal_production_minutes,
 
         SUM(
             op.ideal_cycle_time_minutes
             * op.accepted_quantity
-        ) AS productive_ideal_minutes
+        ) AS productive_ideal_minutes,
+
+        SUM(
+            CAST(op.produced_quantity AS BIGINT)
+        ) AS total_produced_quantity,
+
+        SUM(
+            CAST(op.accepted_quantity AS BIGINT)
+        ) AS total_accepted_quantity
 
     FROM production.production_operations AS op
 
     INNER JOIN production.production_orders AS po
-        ON op.production_order_id = po.production_order_id
+        ON op.production_order_id
+           = po.production_order_id
 
     GROUP BY
         po.factory_id,
         po.line_id
-
 ),
 
-LineMetrics AS (
-
+LinePerformance AS
+(
     SELECT
-        *,
+        lm.*,
 
         CAST(
-            productive_ideal_minutes * 100.0
-            / NULLIF(total_planned_minutes, 0)
-            AS DECIMAL(12, 4)
+            CAST(lm.total_operating_minutes AS FLOAT)
+            / NULLIF(lm.total_planned_minutes, 0)
+            * 100.0
+
+            AS DECIMAL(19, 6)
+        ) AS availability_pct,
+
+        CAST(
+            CAST(lm.ideal_production_minutes AS FLOAT)
+            / NULLIF(lm.total_operating_minutes, 0)
+            * 100.0
+
+            AS DECIMAL(19, 6)
+        ) AS performance_pct,
+
+        CAST(
+            CAST(lm.total_accepted_quantity AS FLOAT)
+            / NULLIF(lm.total_produced_quantity, 0)
+            * 100.0
+
+            AS DECIMAL(19, 6)
+        ) AS quality_pct,
+
+        CAST(
+            (
+                CAST(
+                    lm.ideal_production_minutes
+                    AS FLOAT
+                )
+                / NULLIF(
+                    lm.total_planned_minutes,
+                    0
+                )
+            )
+            *
+            (
+                CAST(
+                    lm.total_accepted_quantity
+                    AS FLOAT
+                )
+                / NULLIF(
+                    lm.total_produced_quantity,
+                    0
+                )
+            )
+            * 100.0
+
+            AS DECIMAL(19, 6)
         ) AS oee_pct
 
-    FROM LinePerformance
-
+    FROM LineMetrics AS lm
 )
 
 SELECT
-    lm.factory_id,
+    lp.factory_id,
     f.factory_name,
 
-    lm.line_id,
+    lp.line_id,
     pl.line_name,
 
-    lm.total_planned_minutes,
-    lm.total_operating_minutes,
-    lm.productive_ideal_minutes,
+    lp.total_planned_minutes,
+    lp.total_operating_minutes,
+    lp.ideal_production_minutes,
+    lp.productive_ideal_minutes,
+    lp.total_produced_quantity,
+    lp.total_accepted_quantity,
 
-    lm.total_produced_quantity,
-    lm.total_accepted_quantity,
-
-    lm.oee_pct,
-
-    RANK() OVER (
-        PARTITION BY lm.factory_id
-        ORDER BY lm.oee_pct DESC
-    ) AS factory_rank,
+    lp.availability_pct,
+    lp.performance_pct,
+    lp.quality_pct,
+    lp.oee_pct,
 
     DENSE_RANK() OVER (
-        ORDER BY lm.oee_pct DESC
-    ) AS overall_rank
+        PARTITION BY lp.factory_id
+        ORDER BY lp.oee_pct DESC
+    ) AS factory_rank
 
-FROM LineMetrics AS lm
+FROM LinePerformance AS lp
 
 INNER JOIN master.factories AS f
-    ON lm.factory_id = f.factory_id
+    ON lp.factory_id = f.factory_id
 
 INNER JOIN master.production_lines AS pl
-    ON lm.line_id = pl.line_id
+    ON lp.line_id = pl.line_id
 
 ORDER BY
-    lm.factory_id,
+    lp.factory_id,
     factory_rank,
-    lm.line_id;
+    lp.line_id;
 GO
-
 
 -- =============================================
 -- Q24: Consecutive late supplier deliveries
@@ -606,8 +654,8 @@ GO
 -- Q28: Rolling factory OEE performance
 -- =============================================
 
-WITH MonthlyProduction AS (
-
+WITH MonthlyProduction AS
+(
     SELECT
         po.factory_id,
 
@@ -620,156 +668,173 @@ WITH MonthlyProduction AS (
         SUM(op.planned_minutes)
             AS planned_minutes,
 
+        SUM(op.operating_minutes)
+            AS operating_minutes,
+
+        SUM(
+            op.ideal_cycle_time_minutes
+            * op.produced_quantity
+        ) AS ideal_production_minutes,
+
         SUM(
             op.ideal_cycle_time_minutes
             * op.accepted_quantity
-        ) AS productive_ideal_minutes
+        ) AS productive_ideal_minutes,
+
+        SUM(CAST(op.produced_quantity AS BIGINT))
+            AS produced_quantity,
+
+        SUM(CAST(op.accepted_quantity AS BIGINT))
+            AS accepted_quantity
 
     FROM production.production_operations AS op
 
     INNER JOIN production.production_orders AS po
-        ON op.production_order_id = po.production_order_id
+        ON op.production_order_id
+           = po.production_order_id
 
     GROUP BY
         po.factory_id,
+
         DATEFROMPARTS(
             YEAR(op.operation_date),
             MONTH(op.operation_date),
             1
         )
-
 ),
 
-RollingPerformance AS (
-
+RollingMetrics AS
+(
     SELECT
         *,
-
-        SUM(planned_minutes) OVER (
-
-            PARTITION BY factory_id
-            ORDER BY production_month
-
-            ROWS BETWEEN 2 PRECEDING
-                     AND CURRENT ROW
-
-        ) AS rolling_planned_minutes,
-
-        SUM(productive_ideal_minutes) OVER (
-
-            PARTITION BY factory_id
-            ORDER BY production_month
-
-            ROWS BETWEEN 2 PRECEDING
-                     AND CURRENT ROW
-
-        ) AS rolling_productive_minutes,
 
         COUNT(*) OVER (
-
             PARTITION BY factory_id
             ORDER BY production_month
-
-            ROWS BETWEEN 2 PRECEDING
-                     AND CURRENT ROW
-
+            ROWS BETWEEN 2 PRECEDING AND CURRENT ROW
         ) AS window_months,
 
-        LAG(production_month, 2) OVER (
+        SUM(planned_minutes) OVER (
             PARTITION BY factory_id
             ORDER BY production_month
-        ) AS window_start_month
+            ROWS BETWEEN 2 PRECEDING AND CURRENT ROW
+        ) AS rolling_planned_minutes,
+
+        SUM(operating_minutes) OVER (
+            PARTITION BY factory_id
+            ORDER BY production_month
+            ROWS BETWEEN 2 PRECEDING AND CURRENT ROW
+        ) AS rolling_operating_minutes,
+
+        SUM(ideal_production_minutes) OVER (
+            PARTITION BY factory_id
+            ORDER BY production_month
+            ROWS BETWEEN 2 PRECEDING AND CURRENT ROW
+        ) AS rolling_ideal_production_minutes,
+
+        SUM(produced_quantity) OVER (
+            PARTITION BY factory_id
+            ORDER BY production_month
+            ROWS BETWEEN 2 PRECEDING AND CURRENT ROW
+        ) AS rolling_produced_quantity,
+
+        SUM(accepted_quantity) OVER (
+            PARTITION BY factory_id
+            ORDER BY production_month
+            ROWS BETWEEN 2 PRECEDING AND CURRENT ROW
+        ) AS rolling_accepted_quantity
 
     FROM MonthlyProduction
-
-),
-
-OEEMetrics AS (
-
-    SELECT
-        *,
-
-        CAST(
-            productive_ideal_minutes * 100.0
-            / NULLIF(planned_minutes, 0)
-            AS DECIMAL(12, 4)
-        ) AS monthly_oee_pct,
-
-        CASE
-
-            WHEN window_months = 3
-             AND DATEDIFF(
-                 MONTH,
-                 window_start_month,
-                 production_month
-             ) = 2
-
-            THEN CAST(
-                rolling_productive_minutes * 100.0
-                / NULLIF(rolling_planned_minutes, 0)
-                AS DECIMAL(12, 4)
-            )
-
-        END AS rolling_3_month_oee_pct
-
-    FROM RollingPerformance
-
-),
-
-MonthlyComparison AS (
-
-    SELECT
-        *,
-
-        LAG(monthly_oee_pct) OVER (
-            PARTITION BY factory_id
-            ORDER BY production_month
-        ) AS previous_month_oee_pct,
-
-        LAG(production_month) OVER (
-            PARTITION BY factory_id
-            ORDER BY production_month
-        ) AS previous_month
-
-    FROM OEEMetrics
-
 )
 
 SELECT
-    mc.factory_id,
+    rm.factory_id,
     f.factory_name,
-    mc.production_month,
+    rm.production_month,
 
-    mc.planned_minutes,
-    mc.productive_ideal_minutes,
+    rm.planned_minutes,
+    rm.operating_minutes,
+    rm.ideal_production_minutes,
+    rm.productive_ideal_minutes,
+    rm.produced_quantity,
+    rm.accepted_quantity,
 
-    mc.monthly_oee_pct,
-    mc.previous_month_oee_pct,
+    CAST(
+        CAST(rm.operating_minutes AS FLOAT)
+        / NULLIF(rm.planned_minutes, 0)
+        * 100.0
+
+        AS DECIMAL(19, 6)
+    ) AS availability_pct,
+
+    CAST(
+        CAST(rm.ideal_production_minutes AS FLOAT)
+        / NULLIF(rm.operating_minutes, 0)
+        * 100.0
+
+        AS DECIMAL(19, 6)
+    ) AS performance_pct,
+
+    CAST(
+        CAST(rm.accepted_quantity AS FLOAT)
+        / NULLIF(rm.produced_quantity, 0)
+        * 100.0
+
+        AS DECIMAL(19, 6)
+    ) AS quality_pct,
+
+    CAST(
+        (
+            CAST(rm.ideal_production_minutes AS FLOAT)
+            / NULLIF(rm.planned_minutes, 0)
+        )
+        *
+        (
+            CAST(rm.accepted_quantity AS FLOAT)
+            / NULLIF(rm.produced_quantity, 0)
+        )
+        * 100.0
+
+        AS DECIMAL(19, 6)
+    ) AS monthly_oee_pct,
 
     CASE
 
-        WHEN DATEDIFF(
-            MONTH,
-            mc.previous_month,
-            mc.production_month
-        ) = 1
+        WHEN rm.window_months = 3
 
-        THEN mc.monthly_oee_pct
-             - mc.previous_month_oee_pct
+        THEN CAST(
+            (
+                CAST(
+                    rm.rolling_ideal_production_minutes
+                    AS FLOAT
+                )
+                / NULLIF(rm.rolling_planned_minutes, 0)
+            )
+            *
+            (
+                CAST(
+                    rm.rolling_accepted_quantity
+                    AS FLOAT
+                )
+                / NULLIF(rm.rolling_produced_quantity, 0)
+            )
+            * 100.0
 
-    END AS oee_change_percentage_points,
+            AS DECIMAL(19, 6)
+        )
 
-    mc.rolling_3_month_oee_pct,
-    mc.window_months
+        ELSE NULL
 
-FROM MonthlyComparison AS mc
+    END AS rolling_3_month_oee_pct
+
+FROM RollingMetrics AS rm
 
 INNER JOIN master.factories AS f
-    ON mc.factory_id = f.factory_id
+    ON rm.factory_id = f.factory_id
 
 ORDER BY
-    mc.factory_id,
-    mc.production_month;
+    rm.factory_id,
+    rm.production_month;
 GO
 
 

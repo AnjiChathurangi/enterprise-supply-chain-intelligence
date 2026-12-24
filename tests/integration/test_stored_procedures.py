@@ -411,6 +411,7 @@ def test_production_cost_reconciliation(
 def test_production_oee_calculation(
     default_results,
 ):
+    """Validate production OEE and rejection calculations."""
 
     result = default_results["production"]
 
@@ -418,18 +419,36 @@ def test_production_oee_calculation(
 
         assert 0 <= row.oee_pct <= 100
 
+        expected_oee = (
+            Decimal(str(row.ideal_production_minutes))
+            / Decimal(str(row.planned_minutes))
+            * Decimal(str(row.accepted_quantity))
+            / Decimal(str(row.produced_quantity))
+            * Decimal("100")
+        )
+
         assert_close(
             row.oee_pct,
-            row.productive_ideal_minutes
-            * 100
-            / row.planned_minutes,
+            expected_oee,
+        )
+
+        component_oee = (
+            Decimal(str(row.availability_pct))
+            * Decimal(str(row.performance_pct))
+            * Decimal(str(row.quality_pct))
+            / Decimal("10000")
+        )
+
+        assert_close(
+            row.oee_pct,
+            component_oee,
         )
 
         assert_close(
             row.rejection_pct,
-            Decimal(row.rejected_quantity)
-            * 100
-            / Decimal(row.produced_quantity),
+            Decimal(str(row.rejected_quantity))
+            * Decimal("100")
+            / Decimal(str(row.produced_quantity)),
         )
 
 
