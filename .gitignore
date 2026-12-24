@@ -49,3 +49,6 @@ data/raw/extracts/*.csv
 data/processed/cleaned/*.csv
 data/processed/quarantine/*.csv
 data/processed/validated/*.csv
+
+# Large reproducible advanced SQL query outputs
+data/processed/advanced_sql/*.txt

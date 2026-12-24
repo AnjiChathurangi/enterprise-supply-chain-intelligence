@@ -24,15 +24,29 @@ def test_operational_database_connection():
 
 
 def test_operational_table_registry():
+    """Verify the registered operational ERP tables."""
 
-    query = """
+    operational_schemas = sorted(
+        set(TABLE_SCHEMAS.values())
+    )
+
+    placeholders = ", ".join(
+        "?" for _ in operational_schemas
+    )
+
+    query = f"""
         SELECT
             s.name AS schema_name,
             t.name AS table_name
+
         FROM sys.tables AS t
+
         INNER JOIN sys.schemas AS s
             ON t.schema_id = s.schema_id
-        WHERE t.is_ms_shipped = 0;
+
+        WHERE t.is_ms_shipped = 0
+
+          AND s.name IN ({placeholders});
     """
 
     with database_connection() as connection:
@@ -40,7 +54,11 @@ def test_operational_table_registry():
         cursor = connection.cursor()
 
         try:
-            cursor.execute(query)
+
+            cursor.execute(
+                query,
+                operational_schemas,
+            )
 
             actual_tables = {
                 (row[0], row[1])
@@ -48,6 +66,7 @@ def test_operational_table_registry():
             }
 
         finally:
+
             cursor.close()
 
     expected_tables = {
@@ -55,8 +74,12 @@ def test_operational_table_registry():
         for table, schema in TABLE_SCHEMAS.items()
     }
 
-    assert actual_tables == expected_tables
-    assert len(actual_tables) == 33
+    assert actual_tables == expected_tables, (
+        f"Missing operational tables: "
+        f"{expected_tables - actual_tables}; "
+        f"Unexpected operational tables: "
+        f"{actual_tables - expected_tables}"
+    )
 
 
 def test_parameterized_query():

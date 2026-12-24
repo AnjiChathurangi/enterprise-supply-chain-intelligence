@@ -184,3 +184,31 @@ The proposed platform integrates synthetic ERP operational data into a structure
 Requirements will be validated through database integrity checks, data reconciliation, KPI verification, pipeline execution, forecasting evaluation and user acceptance testing.
 
 Any changes to the initial requirements will be documented during development.
+
+## Infrastructure and Resource Constraints
+
+The Enterprise Supply Chain Intelligence Platform shall use a resource-efficient architecture suitable for a Windows-based personal development environment.
+
+### Infrastructure Restrictions
+
+- Docker Desktop shall not be required.
+- WSL 2 shall not be required.
+- Virtual machines shall not be required.
+- BIOS modifications shall not be required.
+- Local Oracle Database server installation shall not be required.
+- Paid software and infrastructure services shall not be required.
+
+### Database Architecture
+
+Microsoft SQL Server shall serve as the primary relational database management system for operational data processing, analytical reporting and dimensional data warehousing.
+
+Oracle Database, Oracle SQL Developer, PL/SQL and cross-database migration are excluded from the project scope because they are not required to satisfy the platform's functional requirements.
+
+### Technology Selection Principles
+
+- Reuse existing software installations wherever possible.
+- Select technologies according to demonstrated business and architectural requirements.
+- Avoid unnecessary duplication of functionality.
+- Prefer resource-efficient and freely available implementation environments.
+- Maintain reproducible source code, automated validation and technical documentation.
+- Preserve the accuracy, consistency and traceability of business KPIs across analytical layers.

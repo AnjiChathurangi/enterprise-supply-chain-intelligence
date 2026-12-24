@@ -1,0 +1,194 @@
+Changed database context to 'IM_ERP'.
+SQL Server parse and compile time: 
+   CPU time = 0 ms, elapsed time = 6 ms.
+B01: CTE
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+supplier_id                    purchase_orders      procurement_value_lkr                   
+------------------------------ -------------------- ----------------------------------------
+SUP001                                          222                             137123017.04
+SUP003                                           76                             172692218.04
+SUP004                                          118                              13804464.33
+SUP005                                           25                              15999207.16
+SUP006                                           48                              21627967.52
+SUP007                                           96                             196924636.38
+SUP008                                           31                              10527000.64
+SUP009                                          207                              93310501.43
+SUP010                                           25                               2167651.52
+SUP011                                           60                              11033740.65
+SUP012                                          195                              18293167.17
+SUP013                                           49                               6001164.30
+SUP014                                           41                              40125254.96
+SUP015                                           95                              13700238.31
+SUP016                                           18                              17966747.85
+SUP017                                           31                             123828840.26
+SUP018                                           50                             133681740.03
+SUP020                                           65                              23090425.20
+SUP021                                          134                              43397066.12
+SUP022                                           21                               4039577.60
+SUP023                                           93                             295015203.12
+SUP024                                           69                             212729631.01
+SUP025                                          139                             132448189.00
+SUP026                                          191                             320423697.68
+SUP027                                          180                              50660819.30
+SUP028                                           68                              29471449.75
+SUP029                                           23                               7346650.34
+SUP030                                           67                              68720598.67
+SUP031                                           24                               3076316.51
+SUP032                                          186                             194418331.95
+SUP033                                           16                               2383230.91
+SUP034                                           25                               3370926.21
+SUP035                                          156                              24744226.51
+SUP036                                           55                              10720619.02
+SUP037                                           55                              10404187.45
+SUP038                                          172                             260467872.51
+SUP039                                           82                              50810611.02
+SUP040                                           23                              41624483.12
+Table 'purchase_orders'. Scan count 1, logical reads 73, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 5 ms.
+SQL Server parse and compile time: 
+   CPU time = 0 ms, elapsed time = 6 ms.
+B02: Temporary table preparation
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+Table 'purchase_orders'. Scan count 1, logical reads 73, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 19 ms.
+Table '#BenchmarkProcurement_______________________________________________________________________________________________00000000001E'. Scan count 1, logical reads 12, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+
+ SQL Server Execution Times:
+   CPU time = 16 ms,  elapsed time = 22 ms.
+B02: Temporary table aggregation
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+SQL Server parse and compile time: 
+   CPU time = 4 ms, elapsed time = 4 ms.
+supplier_id                    purchase_orders      procurement_value_lkr                   
+------------------------------ -------------------- ----------------------------------------
+SUP001                                          222                             137123017.04
+SUP003                                           76                             172692218.04
+SUP004                                          118                              13804464.33
+SUP005                                           25                              15999207.16
+SUP006                                           48                              21627967.52
+SUP007                                           96                             196924636.38
+SUP008                                           31                              10527000.64
+SUP009                                          207                              93310501.43
+SUP010                                           25                               2167651.52
+SUP011                                           60                              11033740.65
+SUP012                                          195                              18293167.17
+SUP013                                           49                               6001164.30
+SUP014                                           41                              40125254.96
+SUP015                                           95                              13700238.31
+SUP016                                           18                              17966747.85
+SUP017                                           31                             123828840.26
+SUP018                                           50                             133681740.03
+SUP020                                           65                              23090425.20
+SUP021                                          134                              43397066.12
+SUP022                                           21                               4039577.60
+SUP023                                           93                             295015203.12
+SUP024                                           69                             212729631.01
+SUP025                                          139                             132448189.00
+SUP026                                          191                             320423697.68
+SUP027                                          180                              50660819.30
+SUP028                                           68                              29471449.75
+SUP029                                           23                               7346650.34
+SUP030                                           67                              68720598.67
+SUP031                                           24                               3076316.51
+SUP032                                          186                             194418331.95
+SUP033                                           16                               2383230.91
+SUP034                                           25                               3370926.21
+SUP035                                          156                              24744226.51
+SUP036                                           55                              10720619.02
+SUP037                                           55                              10404187.45
+SUP038                                          172                             260467872.51
+SUP039                                           82                              50810611.02
+SUP040                                           23                              41624483.12
+Table '#BenchmarkProcurement_______________________________________________________________________________________________00000000001E'. Scan count 1, logical reads 16, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 2 ms.
+SQL Server parse and compile time: 
+   CPU time = 7 ms, elapsed time = 7 ms.
+B03: Table variable preparation
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+SQL Server parse and compile time: 
+   CPU time = 0 ms, elapsed time = 2 ms.
+Table '#BE2DAA3C'. Scan count 0, logical reads 3256, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+Table 'purchase_orders'. Scan count 1, logical reads 73, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+
+ SQL Server Execution Times:
+   CPU time = 16 ms,  elapsed time = 20 ms.
+B03: Table variable aggregation
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+SQL Server parse and compile time: 
+   CPU time = 0 ms, elapsed time = 2 ms.
+supplier_id                    purchase_orders      procurement_value_lkr                   
+------------------------------ -------------------- ----------------------------------------
+SUP001                                          222                             137123017.04
+SUP003                                           76                             172692218.04
+SUP004                                          118                              13804464.33
+SUP005                                           25                              15999207.16
+SUP006                                           48                              21627967.52
+SUP007                                           96                             196924636.38
+SUP008                                           31                              10527000.64
+SUP009                                          207                              93310501.43
+SUP010                                           25                               2167651.52
+SUP011                                           60                              11033740.65
+SUP012                                          195                              18293167.17
+SUP013                                           49                               6001164.30
+SUP014                                           41                              40125254.96
+SUP015                                           95                              13700238.31
+SUP016                                           18                              17966747.85
+SUP017                                           31                             123828840.26
+SUP018                                           50                             133681740.03
+SUP020                                           65                              23090425.20
+SUP021                                          134                              43397066.12
+SUP022                                           21                               4039577.60
+SUP023                                           93                             295015203.12
+SUP024                                           69                             212729631.01
+SUP025                                          139                             132448189.00
+SUP026                                          191                             320423697.68
+SUP027                                          180                              50660819.30
+SUP028                                           68                              29471449.75
+SUP029                                           23                               7346650.34
+SUP030                                           67                              68720598.67
+SUP031                                           24                               3076316.51
+SUP032                                          186                             194418331.95
+SUP033                                           16                               2383230.91
+SUP034                                           25                               3370926.21
+SUP035                                          156                              24744226.51
+SUP036                                           55                              10720619.02
+SUP037                                           55                              10404187.45
+SUP038                                          172                             260467872.51
+SUP039                                           82                              50810611.02
+SUP040                                           23                              41624483.12
+Table 'Worktable'. Scan count 0, logical reads 0, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+Table 'Workfile'. Scan count 0, logical reads 0, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+Table '#BE2DAA3C'. Scan count 1, logical reads 12, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 5 ms.
+SQL Server parse and compile time: 
+   CPU time = 0 ms, elapsed time = 0 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 1 ms.
+SQL Server parse and compile time: 
+   CPU time = 0 ms, elapsed time = 0 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+Temporary object benchmark completed.

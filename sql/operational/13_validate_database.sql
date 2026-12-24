@@ -6,65 +6,132 @@ DECLARE @Results TABLE (
     failed_records BIGINT
 );
 
-
 -- ==========================================
 -- 1. DATABASE STRUCTURE
 -- ==========================================
+
+-- Define the operational validation scope.
+
+DECLARE @OperationalTables TABLE
+(
+    object_id INT NOT NULL PRIMARY KEY
+);
+
+INSERT INTO @OperationalTables (object_id)
+
+SELECT t.object_id
+
+FROM sys.tables AS t
+
+INNER JOIN sys.schemas AS s
+    ON t.schema_id = s.schema_id
+
+WHERE t.is_ms_shipped = 0
+
+  AND s.name IN
+  (
+      'master',
+      'procurement',
+      'inventory',
+      'production',
+      'quality',
+      'sales',
+      'logistics',
+      'finance'
+  );
+
+
+-- Operational table count
 
 INSERT INTO @Results
 SELECT
     'Structure',
     'Operational table count',
     ABS(COUNT_BIG(*) - 33)
-FROM sys.tables
-WHERE is_ms_shipped = 0;
 
+FROM @OperationalTables;
+
+
+-- Primary key count
 
 INSERT INTO @Results
 SELECT
     'Structure',
     'Primary key count',
     ABS(COUNT_BIG(*) - 33)
-FROM sys.key_constraints
-WHERE type = 'PK';
 
+FROM sys.key_constraints AS kc
+
+INNER JOIN @OperationalTables AS ot
+    ON kc.parent_object_id = ot.object_id
+
+WHERE kc.type = 'PK';
+
+
+-- Unique constraint count
 
 INSERT INTO @Results
 SELECT
     'Structure',
     'Unique constraint count',
     ABS(COUNT_BIG(*) - 8)
-FROM sys.key_constraints
-WHERE type = 'UQ';
 
+FROM sys.key_constraints AS kc
+
+INNER JOIN @OperationalTables AS ot
+    ON kc.parent_object_id = ot.object_id
+
+WHERE kc.type = 'UQ';
+
+
+-- Disabled or untrusted foreign keys
 
 INSERT INTO @Results
 SELECT
     'Structure',
     'Disabled or untrusted foreign keys',
     COUNT_BIG(*)
-FROM sys.foreign_keys
-WHERE is_disabled = 1
-   OR is_not_trusted = 1;
 
+FROM sys.foreign_keys AS fk
+
+INNER JOIN @OperationalTables AS ot
+    ON fk.parent_object_id = ot.object_id
+
+WHERE fk.is_disabled = 1
+   OR fk.is_not_trusted = 1;
+
+
+-- Disabled or untrusted CHECK constraints
 
 INSERT INTO @Results
 SELECT
     'Structure',
     'Disabled or untrusted CHECK constraints',
     COUNT_BIG(*)
-FROM sys.check_constraints
-WHERE is_disabled = 1
-   OR is_not_trusted = 1;
 
+FROM sys.check_constraints AS cc
+
+INNER JOIN @OperationalTables AS ot
+    ON cc.parent_object_id = ot.object_id
+
+WHERE cc.is_disabled = 1
+   OR cc.is_not_trusted = 1;
+
+
+-- Disabled indexes
 
 INSERT INTO @Results
 SELECT
     'Structure',
     'Disabled indexes',
     COUNT_BIG(*)
-FROM sys.indexes
-WHERE is_disabled = 1;
+
+FROM sys.indexes AS i
+
+INNER JOIN @OperationalTables AS ot
+    ON i.object_id = ot.object_id
+
+WHERE i.is_disabled = 1;
 
 
 -- ==========================================

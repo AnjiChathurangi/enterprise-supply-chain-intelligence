@@ -1,5 +1,5 @@
 {
-    "validated_at": "2026-12-24T07:28:46.215205+00:00",
+    "validated_at": "2026-12-24T13:48:19.097023+00:00",
     "tables_checked": 33,
     "source_records": 618090,
     "database_records": 618090,
@@ -15,6 +15,6 @@
     "integrity_failures": 0,
     "financial_checks": 9,
     "financial_failures": 0,
-    "duration_seconds": 31.662,
+    "duration_seconds": 30.811,
     "readiness_status": "READY"
 }
