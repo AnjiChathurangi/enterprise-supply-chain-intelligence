@@ -1,0 +1,139 @@
+Changed database context to 'IM_ERP'.
+SQL Server parse and compile time: 
+   CPU time = 0 ms, elapsed time = 0 ms.
+Q01 - Supplier Purchase Orders
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+supplier_id                    purchase_orders procurement_value_lkr                   
+------------------------------ --------------- ----------------------------------------
+SUP001                                     222                             137123017.04
+Table 'purchase_orders'. Scan count 1, logical reads 4, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+SQL Server parse and compile time: 
+   CPU time = 0 ms, elapsed time = 0 ms.
+Q02 - Warehouse Inventory Movements
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+movement_date    movement_type                            movement_quantity                        movement_value_lkr                      
+---------------- ---------------------------------------- ---------------------------------------- ----------------------------------------
+      2025-12-01 PRODUCTION_ISSUE                                                       239579.586                               4763511.23
+      2025-12-02 PRODUCTION_ISSUE                                                       222536.950                               4228567.76
+      2025-12-02 PURCHASE_RECEIPT                                                       280050.555                                532173.89
+      2025-12-03 PRODUCTION_ISSUE                                                       256028.774                               5249815.47
+      2025-12-03 PURCHASE_RECEIPT                                                       348707.536                               7677474.03
+      2025-12-04 PRODUCTION_ISSUE                                                       208029.348                               3401620.37
+      2025-12-04 PURCHASE_RECEIPT                                                       756439.943                               2113740.78
+      2025-12-05 PRODUCTION_ISSUE                                                       130353.700                               2669745.62
+      2025-12-05 PURCHASE_RECEIPT                                                        14653.000                                197340.55
+      2025-12-06 PURCHASE_RECEIPT                                                        16079.273                               5914621.31
+      2025-12-07 PURCHASE_RECEIPT                                                       126339.825                                550242.95
+      2025-12-08 PRODUCTION_ISSUE                                                       267200.695                               5139430.52
+      2025-12-08 PURCHASE_RECEIPT                                                         3665.623                               3818600.57
+      2025-12-09 PRODUCTION_ISSUE                                                       227981.906                               4538175.84
+      2025-12-09 PURCHASE_RECEIPT                                                        24157.000                                240794.87
+      2025-12-10 PRODUCTION_ISSUE                                                       307200.835                               5429315.46
+      2025-12-10 PURCHASE_RECEIPT                                                         6672.000                                454025.54
+      2025-12-11 PRODUCTION_ISSUE                                                       177871.424                               3269219.22
+      2025-12-11 PURCHASE_RECEIPT                                                       248346.636                               4393590.23
+      2025-12-12 PRODUCTION_ISSUE                                                       146902.338                               2312952.61
+      2025-12-12 PURCHASE_RECEIPT                                                       193408.541                                668242.80
+      2025-12-13 PURCHASE_RECEIPT                                                        19106.000                                286997.72
+      2025-12-14 PURCHASE_RECEIPT                                                        15855.539                               7140166.24
+      2025-12-15 PRODUCTION_ISSUE                                                       286990.859                               5821343.60
+      2025-12-15 PURCHASE_RECEIPT                                                         2558.524                               1018979.55
+      2025-12-16 PRODUCTION_ISSUE                                                       137093.290                               2601184.59
+      2025-12-16 PURCHASE_RECEIPT                                                       136061.646                                269281.18
+      2025-12-17 PRODUCTION_ISSUE                                                       229196.770                               4702958.60
+      2025-12-17 PURCHASE_RECEIPT                                                       405303.083                              10524826.39
+      2025-12-18 PRODUCTION_ISSUE                                                       218756.218                               4488935.79
+      2025-12-18 PURCHASE_RECEIPT                                                        16650.105                              12840819.09
+      2025-12-19 PRODUCTION_ISSUE                                                       278761.571                               5911650.65
+      2025-12-19 PURCHASE_RECEIPT                                                         3461.000                                323679.58
+      2025-12-20 PURCHASE_RECEIPT                                                       132363.398                               4137234.65
+      2025-12-21 PURCHASE_RECEIPT                                                        15622.101                               6864109.12
+      2025-12-22 PRODUCTION_ISSUE                                                       206549.927                               4353906.80
+      2025-12-22 PURCHASE_RECEIPT                                                        20252.807                                247048.46
+      2025-12-23 PRODUCTION_ISSUE                                                       142288.083                               2543998.47
+      2025-12-23 PURCHASE_RECEIPT                                                        13200.394                               1898480.73
+      2025-12-24 PRODUCTION_ISSUE                                                       238450.817                               4973352.52
+      2025-12-24 PURCHASE_RECEIPT                                                        32824.000                                703801.26
+      2025-12-25 PRODUCTION_ISSUE                                                       219869.303                               4441173.38
+      2025-12-25 PURCHASE_RECEIPT                                                         9258.898                               3903199.42
+      2025-12-26 PRODUCTION_ISSUE                                                       184584.404                               4196733.86
+      2025-12-26 PURCHASE_RECEIPT                                                        20747.869                               5438736.70
+      2025-12-27 PURCHASE_RECEIPT                                                         6550.000                                574571.54
+      2025-12-28 PURCHASE_RECEIPT                                                       396896.969                                583967.14
+      2025-12-29 PRODUCTION_ISSUE                                                       217452.519                               4476960.93
+      2025-12-29 PURCHASE_RECEIPT                                                       386935.455                               8802649.80
+      2025-12-30 PRODUCTION_ISSUE                                                       212771.228                               4813492.63
+      2025-12-30 PURCHASE_RECEIPT                                                       618543.800                               1761564.39
+      2025-12-31 PRODUCTION_ISSUE                                                       211661.553                               4206841.07
+      2025-12-31 PURCHASE_RECEIPT                                                        11655.308                               4475189.55
+Table 'Worktable'. Scan count 0, logical reads 0, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+Table 'inventory_movements'. Scan count 1, logical reads 16, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 3 ms.
+SQL Server parse and compile time: 
+   CPU time = 0 ms, elapsed time = 0 ms.
+Q03 - Factory Production Performance
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+factory_id                     planned_quantity produced_quantity accepted_quantity rejected_quantity production_cost_lkr                     
+------------------------------ ---------------- ----------------- ----------------- ----------------- ----------------------------------------
+FAC001                                   836675            602396            581523             20873                            1254162697.12
+Table 'production_orders'. Scan count 1, logical reads 18, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 1 ms.
+SQL Server parse and compile time: 
+   CPU time = 0 ms, elapsed time = 0 ms.
+Q04 - Customer Revenue and Profitability
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+customer_id                    invoice_count revenue_lkr                              cogs_lkr                                 gross_profit_lkr                        
+------------------------------ ------------- ---------------------------------------- ---------------------------------------- ----------------------------------------
+CUS001                                    67                              46235369.95                              23617717.78                              22617652.17
+Table 'sales_invoices'. Scan count 1, logical reads 3, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+SQL Server parse and compile time: 
+   CPU time = 0 ms, elapsed time = 0 ms.
+Q05 - Shipment Performance
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+transport_mode                 shipment_count freight_cost_lkr                         completed_shipments on_time_shipments
+------------------------------ -------------- ---------------------------------------- ------------------- -----------------
+Air                                      1622                              63724834.96                1599              1320
+Table 'shipments'. Scan count 1, logical reads 14, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 1 ms.
+SQL Server parse and compile time: 
+   CPU time = 0 ms, elapsed time = 0 ms.
+Q06 - Product Demand Analysis
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+product_id                     order_lines ordered_quantity dispatched_quantity outstanding_quantity order_value_lkr                         
+------------------------------ ----------- ---------------- ------------------- -------------------- ----------------------------------------
+PRD001                                  80            23012                9128                13884                              62769946.02
+Table 'sales_order_items'. Scan count 1, logical reads 4, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+Table 'products'. Scan count 1, logical reads 2, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+Table 'sales_orders'. Scan count 1, logical reads 169, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 6 ms.
+SQL Server parse and compile time: 
+   CPU time = 0 ms, elapsed time = 0 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.

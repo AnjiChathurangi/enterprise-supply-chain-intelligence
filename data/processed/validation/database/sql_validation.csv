@@ -1,0 +1,31 @@
+category,check_name,failed_records,status
+Finance,Budget and expense classification consistency,0,PASS
+Finance,Invoice and outbound delivery reconciliation,0,PASS
+Finance,Invoice gross profit reconciliation,0,PASS
+Inventory,Final snapshot and ledger quantity reconciliation,0,PASS
+Inventory,Inventory movement quantity balance,0,PASS
+Inventory,Inventory movement value balance,0,PASS
+Inventory,Negative closing inventory,0,PASS
+Logistics,Outbound delivery invoice coverage,0,PASS
+Logistics,Outbound delivery shipment coverage,0,PASS
+Logistics,Shipment chronological consistency,0,PASS
+Procurement,Goods receipt quantity reconciliation,0,PASS
+Procurement,Purchase order and goods receipt reconciliation,0,PASS
+Procurement,Purchase order outstanding quantity,0,PASS
+Production,Production cost reconciliation,0,PASS
+Production,Production material consumption cost,0,PASS
+Production,Production quantity reconciliation,0,PASS
+Production,Production time reconciliation,0,PASS
+Quality,Inspection and defect quantity reconciliation,0,PASS
+Quality,Inspection quantity reconciliation,0,PASS
+Referential Integrity,Inventory movement item references,0,PASS
+Referential Integrity,Inventory snapshot item references,0,PASS
+Referential Integrity,Quality inspection item references,0,PASS
+Sales,Sales order and outbound dispatch reconciliation,0,PASS
+Sales,Sales order quantity reconciliation,0,PASS
+Structure,Disabled indexes,0,PASS
+Structure,Disabled or untrusted CHECK constraints,0,PASS
+Structure,Disabled or untrusted foreign keys,0,PASS
+Structure,Operational table count,0,PASS
+Structure,Primary key count,0,PASS
+Structure,Unique constraint count,0,PASS

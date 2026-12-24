@@ -1,0 +1,7 @@
+query_id,query_name,logical_reads_before,physical_reads_before,cpu_time_ms_before,elapsed_time_ms_before,logical_reads_after,physical_reads_after,cpu_time_ms_after,elapsed_time_ms_after,logical_reads_reduction_pct,physical_reads_reduction_pct,cpu_time_ms_reduction_pct,elapsed_time_ms_reduction_pct,performance_status
+Q01,Supplier Purchase Orders,105,1,0,3,4,0,0,0,96.19,100.0,,100.0,Improved
+Q02,Warehouse Inventory Movements,2435,2,31,73,16,0,0,3,99.34,100.0,100.0,95.89,Improved
+Q03,Factory Production Performance,231,0,0,2,18,0,0,1,92.21,,,50.0,Improved
+Q04,Customer Revenue and Profitability,360,1,15,5,3,0,0,0,99.17,100.0,100.0,100.0,Improved
+Q05,Shipment Performance,278,0,0,6,14,0,0,1,94.96,,,83.33,Improved
+Q06,Product Demand Analysis,426,0,16,14,175,0,0,6,58.92,,100.0,57.14,Improved

@@ -1,0 +1,15 @@
+{
+    "started_at": "2026-12-24T07:10:53.557594+00:00",
+    "completed_at": "2026-12-24T07:12:11.313551+00:00",
+    "tables_loaded": 33,
+    "source_records": 618090,
+    "inserted_records": 618090,
+    "database_records": 618090,
+    "record_difference": 0,
+    "batch_size": 5000,
+    "total_batches": 145,
+    "duration_seconds": 77.754,
+    "records_per_second": 7949.27,
+    "transaction_status": "COMMITTED",
+    "status": "PASS"
+}

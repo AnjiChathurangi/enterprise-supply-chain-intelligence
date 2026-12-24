@@ -1,0 +1,10 @@
+metric,source_value_lkr,database_value_lkr,difference_lkr,status
+revenue_lkr,16326805208.01,16326805208.01,0.00,PASS
+cogs_lkr,9000559643.81,9000559643.81,0.00,PASS
+gross_profit_lkr,7326245564.20,7326245564.20,0.00,PASS
+freight_cost_lkr,360917260.84,360917260.84,0.00,PASS
+operating_expenses_lkr,249284637.77,249284637.77,0.00,PASS
+production_loss_lkr,5495.10,5495.10,0.00,PASS
+budget_lkr,245524000.08,245524000.08,0.00,PASS
+operating_profit_lkr,6716038170.49,6716038170.49,0.00,PASS
+budget_variance_lkr,3760637.69,3760637.69,0.00,PASS

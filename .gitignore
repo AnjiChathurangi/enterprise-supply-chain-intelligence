@@ -31,6 +31,7 @@ obj/
 *.ldf
 *.ndf
 *.bak
+*.trn
 
 # Office temporary files
 ~$*

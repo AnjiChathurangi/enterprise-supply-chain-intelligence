@@ -1,0 +1,2 @@
+queries_benchmarked,queries_improved,queries_unchanged,queries_regressed,total_logical_reads_before,total_logical_reads_after,overall_logical_reads_reduction_pct
+6,6,0,0,3835,230,94.0
