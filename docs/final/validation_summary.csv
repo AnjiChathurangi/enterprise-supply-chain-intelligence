@@ -1,0 +1,4 @@
+"Gate","ExitCode","Status","DurationSeconds"
+"regression","0","PASS","102.52"
+"operational_database","0","PASS","55.01"
+"warehouse_reconciliation","0","PASS","1.91"

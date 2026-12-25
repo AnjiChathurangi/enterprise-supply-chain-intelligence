@@ -62,3 +62,6 @@ data/processed/etl/
 
 # Automated reporting execution outputs
 reports/automation/
+
+# Generated validation execution logs
+reports/validation/
