@@ -1,0 +1,14 @@
+check,actual,expected,source_column,tolerance,status
+Monthly records,36,36,MonthlyRecords,0,PASS
+Revenue LKR,16326805208.01,16326805208.01,RevenueLKR,0.05,PASS
+Gross profit LKR,7326245564.20,7326245564.20,GrossProfitLKR,0.05,PASS
+Operating profit LKR,6716038170.49,6716038170.49,OperatingProfitLKR,0.05,PASS
+Weighted OEE,0.5880443618738470271037320846,0.58804436000,OEE,1e-06,PASS
+Order OTIF,0.2196840826245443499392466586,0.21968408000,OTIF,1e-06,PASS
+Sales orders,17038,17038,SalesOrders,0,PASS
+Overdue units,730898,730898,OverdueUnits,0,PASS
+Supplier procurement LKR,8366213889.98,8366213889.98,ProcurementValueLKR,0.05,PASS
+Replenishment policies,240,240,ReplenishmentPolicies,0,PASS
+Reorder positions,0,0,ReorderPositions,0,PASS
+Inventory value LKR,146906519.33,146906519.33,InventoryValueLKR,0.05,PASS
+Inventory positions,405,405,InventoryPositions,0,PASS
