@@ -1,98 +1,27 @@
-DEFINE
-
-    MEASURE 'Monthly Performance'[Revenue LKR] =
-        SUM('Monthly Performance'[RevenueLKR])
-
-    MEASURE 'Monthly Performance'[COGS LKR] =
-        SUM('Monthly Performance'[COGSLKR])
-
-    MEASURE 'Monthly Performance'[Gross Profit LKR] =
-        [Revenue LKR] - [COGS LKR]
-
-    MEASURE 'Monthly Performance'[Gross Margin %] =
-        DIVIDE(
-            [Gross Profit LKR],
-            [Revenue LKR]
-        )
-
-    MEASURE 'Monthly Performance'[Freight Cost LKR] =
-        SUM('Monthly Performance'[FreightCostLKR])
-
-    MEASURE 'Monthly Performance'[Operating Expenses LKR] =
-        SUM('Monthly Performance'[OperatingExpenseLKR])
-
-    MEASURE 'Monthly Performance'[Production Loss LKR] =
-        SUM('Monthly Performance'[ProductionLossLKR])
-
-    MEASURE 'Monthly Performance'[Operating Profit LKR] =
-        [Gross Profit LKR]
-        - [Freight Cost LKR]
-        - [Operating Expenses LKR]
-        - [Production Loss LKR]
-
-    MEASURE 'Monthly Performance'[Operating Margin %] =
-        DIVIDE(
-            [Operating Profit LKR],
-            [Revenue LKR]
-        )
-
-    MEASURE 'Monthly Performance'[OEE %] =
-        DIVIDE(
-            SUM(
-                'Monthly Performance'[ProductiveIdealMinutes]
-            ),
-            SUM(
-                'Monthly Performance'[PlannedMinutes]
-            )
-        )
-
-    MEASURE 'Monthly Performance'[Production Quality %] =
-        DIVIDE(
-            SUM('Monthly Performance'[AcceptedQuantity]),
-            SUM('Monthly Performance'[ProducedQuantity])
-        )
-
-    MEASURE 'Monthly Performance'[Total Sales Orders] =
-        SUM('Monthly Performance'[SalesOrders])
-
-    MEASURE 'Monthly Performance'[OTIF Eligible Orders] =
-        SUM('Monthly Performance'[OTIFEligibleOrders])
-
-    MEASURE 'Monthly Performance'[OTIF Passed Orders] =
-        SUM('Monthly Performance'[OTIFPassedOrders])
-
-    MEASURE 'Monthly Performance'[OTIF %] =
-        DIVIDE(
-            [OTIF Passed Orders],
-            [OTIF Eligible Orders]
-        )
-
-    MEASURE 'Monthly Performance'[Overdue Units] =
-        SUM('Monthly Performance'[OverdueQuantity])
-
 EVALUATE
 
 ROW(
     "Monthly Records",
         COUNTROWS('Monthly Performance'),
+
     "Revenue LKR",
         [Revenue LKR],
-    "Gross Profit LKR",
-        [Gross Profit LKR],
+
     "Operating Profit LKR",
         [Operating Profit LKR],
+
     "Gross Margin pct",
         [Gross Margin %] * 100,
+
     "OEE pct",
         [OEE %] * 100,
-    "Sales Orders",
-        [Total Sales Orders],
-    "OTIF Eligible Orders",
-        [OTIF Eligible Orders],
-    "OTIF Passed Orders",
-        [OTIF Passed Orders],
+
     "OTIF pct",
         [OTIF %] * 100,
+
+    "Sales Orders",
+        SUM('Monthly Performance'[SalesOrders]),
+
     "Overdue Units",
-        [Overdue Units]
+        SUM('Monthly Performance'[OverdueQuantity])
 )
