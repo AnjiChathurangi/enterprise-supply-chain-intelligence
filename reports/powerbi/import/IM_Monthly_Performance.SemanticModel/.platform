@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "IM_Monthly_Performance"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "df58a477-50f4-4384-b406-e96a53892b47"
+  }
+}

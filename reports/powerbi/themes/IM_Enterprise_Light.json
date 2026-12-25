@@ -1,0 +1,114 @@
+{
+    "name": "IM Apparel Enterprise Light",
+
+    "dataColors": [
+        "#0D9488",
+        "#2563EB",
+        "#7C3AED",
+        "#D97706",
+        "#0891B2",
+        "#DB2777",
+        "#15803D",
+        "#DC2626",
+        "#64748B",
+        "#9333EA",
+        "#65A30D",
+        "#475569"
+    ],
+
+    "background": "#FFFFFF",
+    "foreground": "#1E293B",
+    "tableAccent": "#0D9488",
+
+    "good": "#15803D",
+    "neutral": "#D97706",
+    "bad": "#DC2626",
+
+    "maximum": "#0D9488",
+    "center": "#E8EDF3",
+    "minimum": "#DC2626",
+    "null": "#94A3B8",
+
+    "textClasses": {
+        "callout": {
+            "fontFace": "Segoe UI",
+            "fontSize": 30,
+            "color": "#20354B"
+        },
+        "title": {
+            "fontFace": "Segoe UI Semibold",
+            "fontSize": 14,
+            "color": "#20354B"
+        },
+        "header": {
+            "fontFace": "Segoe UI Semibold",
+            "fontSize": 12,
+            "color": "#1E293B"
+        },
+        "label": {
+            "fontFace": "Segoe UI",
+            "fontSize": 11,
+            "color": "#64748B"
+        }
+    },
+
+    "visualStyles": {
+        "*": {
+            "*": {
+                "background": [
+                    {
+                        "show": true,
+                        "color": {
+                            "solid": {
+                                "color": "#FFFFFF"
+                            }
+                        },
+                        "transparency": 0
+                    }
+                ],
+                "border": [
+                    {
+                        "show": true,
+                        "color": {
+                            "solid": {
+                                "color": "#C5CFDB"
+                            }
+                        },
+                        "radius": 8
+                    }
+                ],
+                "title": [
+                    {
+                        "show": true,
+                        "fontColor": {
+                            "solid": {
+                                "color": "#20354B"
+                            }
+                        },
+                        "fontSize": 13,
+                        "fontFamily": "Segoe UI Semibold"
+                    }
+                ],
+                "visualHeader": [
+                    {
+                        "show": true
+                    }
+                ]
+            }
+        },
+        "page": {
+            "*": {
+                "background": [
+                    {
+                        "color": {
+                            "solid": {
+                                "color": "#E8EDF3"
+                            }
+                        },
+                        "transparency": 0
+                    }
+                ]
+            }
+        }
+    }
+}

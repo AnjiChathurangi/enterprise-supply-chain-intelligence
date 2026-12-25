@@ -1,0 +1,51 @@
+{
+  "config": "{\"version\":\"5.57\",\"themeCollection\":{\"baseTheme\":{\"name\":\"CY24SU08\",\"version\":\"5.57\",\"type\":2}},\"activeSectionIndex\":0,\"defaultDrillFilterOtherVisuals\":true,\"settings\":{\"useNewFilterPaneExperience\":true,\"allowChangeFilterTypes\":true,\"useStylableVisualContainerHeader\":true,\"queryLimitOption\":6,\"exportDataMode\":1,\"useDefaultAggregateDisplayName\":true},\"objects\":{\"section\":[{\"properties\":{\"verticalAlignment\":{\"expr\":{\"Literal\":{\"Value\":\"'Top'\"}}}}}]}}",
+  "layoutOptimization": 0,
+  "resourcePackages": [
+    {
+      "resourcePackage": {
+        "disabled": false,
+        "items": [
+          {
+            "name": "CY24SU08",
+            "path": "BaseThemes/CY24SU08.json",
+            "type": 202
+          }
+        ],
+        "name": "SharedResources",
+        "type": 2
+      }
+    }
+  ],
+  "sections": [
+    {
+      "config": "{}",
+      "displayName": "Monthly Business Performance",
+      "displayOption": 1,
+      "filters": "[]",
+      "height": 720.00,
+      "name": "7a1fcdbea3d4e1e50019",
+      "visualContainers": [
+        {
+          "config": "{\"name\":\"464dd0c2ea08cc972466\",\"layouts\":[{\"id\":0,\"position\":{\"x\":7.8048780487804885,\"y\":0,\"z\":0,\"width\":632.1951219512196,\"height\":359.0243902439025,\"tabOrder\":0}}],\"singleVisual\":{\"visualType\":\"lineChart\",\"projections\":{\"Y\":[{\"queryRef\":\"Monthly Performance.Revenue LKR\"},{\"queryRef\":\"Monthly Performance.Operating Profit LKR\"}],\"Category\":[{\"queryRef\":\"Monthly Performance.Month.Variation.Date Hierarchy.Month\",\"active\":true}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"m\",\"Entity\":\"Monthly Performance\",\"Type\":0}],\"Select\":[{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"m\"}},\"Property\":\"Operating Profit LKR\"},\"Name\":\"Monthly Performance.Operating Profit LKR\",\"NativeReferenceName\":\"Operating Profit LKR\"},{\"HierarchyLevel\":{\"Expression\":{\"Hierarchy\":{\"Expression\":{\"PropertyVariationSource\":{\"Expression\":{\"SourceRef\":{\"Source\":\"m\"}},\"Name\":\"Variation\",\"Property\":\"Month\"}},\"Hierarchy\":\"Date Hierarchy\"}},\"Level\":\"Month\"},\"Name\":\"Monthly Performance.Month.Variation.Date Hierarchy.Month\",\"NativeReferenceName\":\"Month Month\"},{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"m\"}},\"Property\":\"Revenue LKR\"},\"Name\":\"Monthly Performance.Revenue LKR\",\"NativeReferenceName\":\"Revenue LKR\"}]},\"drillFilterOtherVisuals\":true}}",
+          "filters": "[]",
+          "height": 359.02,
+          "width": 632.20,
+          "x": 7.80,
+          "y": 0.00,
+          "z": 0.00
+        },
+        {
+          "config": "{\"name\":\"993307d0543ec8003069\",\"layouts\":[{\"id\":0,\"position\":{\"x\":8,\"y\":369,\"width\":632,\"height\":351,\"z\":1,\"tabOrder\":1}}],\"singleVisual\":{\"visualType\":\"pivotTable\",\"projections\":{\"Rows\":[{\"queryRef\":\"Monthly Performance.Month.Variation.Date Hierarchy.Year\",\"active\":true}],\"Values\":[{\"queryRef\":\"Monthly Performance.Revenue LKR\"},{\"queryRef\":\"Monthly Performance.Operating Profit LKR\"},{\"queryRef\":\"Monthly Performance.Gross Margin %1\"},{\"queryRef\":\"Monthly Performance.Gross Margin %\"},{\"queryRef\":\"Monthly Performance.OTIF %\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"m\",\"Entity\":\"Monthly Performance\",\"Type\":0}],\"Select\":[{\"HierarchyLevel\":{\"Expression\":{\"Hierarchy\":{\"Expression\":{\"PropertyVariationSource\":{\"Expression\":{\"SourceRef\":{\"Source\":\"m\"}},\"Name\":\"Variation\",\"Property\":\"Month\"}},\"Hierarchy\":\"Date Hierarchy\"}},\"Level\":\"Year\"},\"Name\":\"Monthly Performance.Month.Variation.Date Hierarchy.Year\",\"NativeReferenceName\":\"Month Year\"},{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"m\"}},\"Property\":\"Revenue LKR\"},\"Name\":\"Monthly Performance.Revenue LKR\",\"NativeReferenceName\":\"Revenue LKR\"},{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"m\"}},\"Property\":\"Operating Profit LKR\"},\"Name\":\"Monthly Performance.Operating Profit LKR\",\"NativeReferenceName\":\"Operating Profit LKR\"},{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"m\"}},\"Property\":\"OEE %\"},\"Name\":\"Monthly Performance.Gross Margin %\",\"NativeReferenceName\":\"OEE %\"},{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"m\"}},\"Property\":\"Gross Margin %\"},\"Name\":\"Monthly Performance.Gross Margin %1\",\"NativeReferenceName\":\"Gross Margin %\"},{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"m\"}},\"Property\":\"OTIF %\"},\"Name\":\"Monthly Performance.OTIF %\",\"NativeReferenceName\":\"OTIF %\"}]},\"drillFilterOtherVisuals\":true}}",
+          "filters": "[]",
+          "height": 351.00,
+          "width": 632.00,
+          "x": 8.00,
+          "y": 369.00,
+          "z": 1.00
+        }
+      ],
+      "width": 1280.00
+    }
+  ]
+}

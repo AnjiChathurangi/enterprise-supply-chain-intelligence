@@ -55,3 +55,7 @@ data/processed/advanced_sql/*.txt
 
 # Generated ETL reports and schema contracts
 data/processed/etl/
+
+# Power BI local cache and settings
+**/.pbi/cache.abf
+**/.pbi/localSettings.json

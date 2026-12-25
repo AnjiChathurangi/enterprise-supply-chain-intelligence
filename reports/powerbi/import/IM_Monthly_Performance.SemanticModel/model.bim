@@ -1,0 +1,1083 @@
+{
+  "compatibilityLevel": 1550,
+  "model": {
+    "annotations": [
+      {
+        "name": "PBI_ProTooling",
+        "value": "[\"DevMode\",\"DaxQueryView_Desktop\"]"
+      },
+      {
+        "name": "PBIDesktopVersion",
+        "value": "2.132.1053.0 (24.08)"
+      },
+      {
+        "name": "PBI_QueryOrder",
+        "value": "[\"Monthly Performance\"]"
+      },
+      {
+        "name": "__PBI_TimeIntelligenceEnabled",
+        "value": "1"
+      }
+    ],
+    "culture": "en-US",
+    "cultures": [
+      {
+        "name": "en-US",
+        "linguisticMetadata": {
+          "content": {
+            "Language": "en-US",
+            "Version": "1.0.0"
+          },
+          "contentType": "json"
+        }
+      }
+    ],
+    "dataAccessOptions": {
+      "legacyRedirects": true,
+      "returnErrorValuesAsNull": true
+    },
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "relationships": [
+      {
+        "name": "0714ad2f-89db-4b25-8c08-3b8415b71ff4",
+        "fromColumn": "Month",
+        "fromTable": "Monthly Performance",
+        "joinOnDateBehavior": "datePartOnly",
+        "toColumn": "Date",
+        "toTable": "LocalDateTable_d69c099d-a4b7-4026-84a6-c883c50f8d1f"
+      }
+    ],
+    "sourceQueryCulture": "en-US",
+    "tables": [
+      {
+        "name": "Monthly Performance",
+        "annotations": [
+          {
+            "name": "PBI_NavigationStepName",
+            "value": "Navigation"
+          },
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ],
+        "columns": [
+          {
+            "name": "YearMonthKey",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "int64",
+            "formatString": "0",
+            "lineageTag": "79a1d684-21cd-452a-94d4-139e8ce9b58c",
+            "sourceColumn": "YearMonthKey",
+            "summarizeBy": "count"
+          },
+          {
+            "name": "RevenueLKR",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              },
+              {
+                "name": "PBI_FormatHint",
+                "value": "{\"currencyCulture\":\"en-US\"}"
+              }
+            ],
+            "dataType": "decimal",
+            "formatString": "\\$#,0.###############;(\\$#,0.###############);\\$#,0.###############",
+            "lineageTag": "4a4f9cde-a6c0-41a4-aebb-fdfe9dc58e67",
+            "sourceColumn": "RevenueLKR",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "COGSLKR",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              },
+              {
+                "name": "PBI_FormatHint",
+                "value": "{\"currencyCulture\":\"en-US\"}"
+              }
+            ],
+            "dataType": "decimal",
+            "formatString": "\\$#,0.###############;(\\$#,0.###############);\\$#,0.###############",
+            "lineageTag": "0b0b2e97-b8f7-4480-9042-8335114ea207",
+            "sourceColumn": "COGSLKR",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "GrossProfitLKR",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              },
+              {
+                "name": "PBI_FormatHint",
+                "value": "{\"currencyCulture\":\"en-US\"}"
+              }
+            ],
+            "dataType": "decimal",
+            "formatString": "\\$#,0.###############;(\\$#,0.###############);\\$#,0.###############",
+            "lineageTag": "a81eb1ec-3d41-4fbd-9fa1-9962440222b8",
+            "sourceColumn": "GrossProfitLKR",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "FreightCostLKR",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              },
+              {
+                "name": "PBI_FormatHint",
+                "value": "{\"currencyCulture\":\"en-US\"}"
+              }
+            ],
+            "dataType": "decimal",
+            "formatString": "\\$#,0.###############;(\\$#,0.###############);\\$#,0.###############",
+            "lineageTag": "46e8f998-bb57-4ff6-a8fd-b8b9736548ae",
+            "sourceColumn": "FreightCostLKR",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "OperatingExpenseLKR",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              },
+              {
+                "name": "PBI_FormatHint",
+                "value": "{\"currencyCulture\":\"en-US\"}"
+              }
+            ],
+            "dataType": "decimal",
+            "formatString": "\\$#,0.###############;(\\$#,0.###############);\\$#,0.###############",
+            "lineageTag": "6c4b3755-2833-4a62-a4b6-7a7abd0a88d8",
+            "sourceColumn": "OperatingExpenseLKR",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "ProductionLossLKR",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              },
+              {
+                "name": "PBI_FormatHint",
+                "value": "{\"currencyCulture\":\"en-US\"}"
+              }
+            ],
+            "dataType": "decimal",
+            "formatString": "\\$#,0.###############;(\\$#,0.###############);\\$#,0.###############",
+            "lineageTag": "55a6bcdb-8a9e-401b-a330-e0b9b6b00462",
+            "sourceColumn": "ProductionLossLKR",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "PlannedMinutes",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              },
+              {
+                "name": "PBI_FormatHint",
+                "value": "{\"isGeneralNumber\":true}"
+              }
+            ],
+            "dataType": "double",
+            "lineageTag": "09d41807-7fb2-4911-a295-2d4357af2167",
+            "sourceColumn": "PlannedMinutes",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "ProductiveIdealMinutes",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              },
+              {
+                "name": "PBI_FormatHint",
+                "value": "{\"isGeneralNumber\":true}"
+              }
+            ],
+            "dataType": "double",
+            "lineageTag": "e978cd0c-c745-4221-8fb0-dde85d300afd",
+            "sourceColumn": "ProductiveIdealMinutes",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "ProducedQuantity",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "int64",
+            "formatString": "0",
+            "lineageTag": "3f4406a9-f25a-43a2-a786-b47048537258",
+            "sourceColumn": "ProducedQuantity",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "AcceptedQuantity",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "int64",
+            "formatString": "0",
+            "lineageTag": "1f97fe05-1f7c-458f-8b59-0c055568aa52",
+            "sourceColumn": "AcceptedQuantity",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "SalesOrders",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "int64",
+            "formatString": "0",
+            "lineageTag": "6c93468d-69b5-4fa0-a5b0-ee533f1bacd6",
+            "sourceColumn": "SalesOrders",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "OTIFEligibleOrders",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "int64",
+            "formatString": "0",
+            "lineageTag": "ad21a6a2-e704-46bf-b4cb-3c22e56f986f",
+            "sourceColumn": "OTIFEligibleOrders",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "OTIFPassedOrders",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "int64",
+            "formatString": "0",
+            "lineageTag": "5d2d52c5-2b6d-49cb-94a3-05e2046b9db7",
+            "sourceColumn": "OTIFPassedOrders",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "OverdueQuantity",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "int64",
+            "formatString": "0",
+            "lineageTag": "4f08e5d4-f554-4c9f-9d94-b1e0bba5e17d",
+            "sourceColumn": "OverdueQuantity",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "Month",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              },
+              {
+                "name": "UnderlyingDateTimeDataType",
+                "value": "Date"
+              }
+            ],
+            "dataType": "dateTime",
+            "formatString": "Long Date",
+            "lineageTag": "41f0cbf9-fb43-457d-a9d9-965a214dc63c",
+            "sourceColumn": "Month",
+            "summarizeBy": "none",
+            "variations": [
+              {
+                "name": "Variation",
+                "defaultHierarchy": {
+                  "hierarchy": "Date Hierarchy",
+                  "table": "LocalDateTable_d69c099d-a4b7-4026-84a6-c883c50f8d1f"
+                },
+                "isDefault": true,
+                "relationship": "0714ad2f-89db-4b25-8c08-3b8415b71ff4"
+              }
+            ]
+          },
+          {
+            "name": "Year",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "int64",
+            "formatString": "0",
+            "lineageTag": "b429c8a9-4a41-4c42-a200-620bd42dbf5a",
+            "sourceColumn": "Year",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "Quarter",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "int64",
+            "formatString": "0",
+            "lineageTag": "4732d7fa-d22b-471a-9b4e-83d16c8c4807",
+            "sourceColumn": "Quarter",
+            "summarizeBy": "sum"
+          }
+        ],
+        "lineageTag": "1dfeaf3c-9cc5-4eee-ad12-82c2440088f9",
+        "measures": [
+          {
+            "name": "Operating Profit LKR",
+            "annotations": [
+              {
+                "name": "PBI_FormatHint",
+                "value": "{\"currencyCulture\":\"en-US\"}"
+              }
+            ],
+            "expression": [
+              "",
+              "    SUM('Monthly Performance'[RevenueLKR])",
+              "    - SUM('Monthly Performance'[COGSLKR])",
+              "    - SUM('Monthly Performance'[FreightCostLKR])",
+              "    - SUM('Monthly Performance'[OperatingExpenseLKR])",
+              "    - SUM('Monthly Performance'[ProductionLossLKR])"
+            ],
+            "formatString": "\\$#,0.###############;(\\$#,0.###############);\\$#,0.###############",
+            "lineageTag": "df931426-7fca-40e0-b2a2-d1bd579eab63"
+          },
+          {
+            "name": "Revenue LKR",
+            "annotations": [
+              {
+                "name": "PBI_FormatHint",
+                "value": "{\"currencyCulture\":\"en-US\"}"
+              }
+            ],
+            "expression": [
+              "",
+              "    SUM('Monthly Performance'[RevenueLKR])"
+            ],
+            "formatString": "\\$#,0.###############;(\\$#,0.###############);\\$#,0.###############",
+            "lineageTag": "2c5e825b-5b76-40c2-a9eb-41c5ae9c8df0"
+          },
+          {
+            "name": "OEE %",
+            "expression": [
+              "",
+              "DIVIDE(",
+              "    SUM('Monthly Performance'[ProductiveIdealMinutes]),",
+              "    SUM('Monthly Performance'[PlannedMinutes])",
+              ")"
+            ],
+            "formatString": "0.00%;-0.00%;0.00%",
+            "lineageTag": "aedf28ec-ebd8-445f-9f52-a64e16014733"
+          },
+          {
+            "name": "Gross Margin %",
+            "expression": [
+              "",
+              "DIVIDE(",
+              "    SUM('Monthly Performance'[GrossProfitLKR]),",
+              "    SUM('Monthly Performance'[RevenueLKR])",
+              ")"
+            ],
+            "formatString": "0.00%;-0.00%;0.00%",
+            "lineageTag": "0f90da3f-e384-480d-bf45-a9b1ee63e18a"
+          },
+          {
+            "name": "OTIF %",
+            "expression": [
+              "",
+              "DIVIDE(",
+              "    SUM('Monthly Performance'[OTIFPassedOrders]),",
+              "    SUM('Monthly Performance'[OTIFEligibleOrders])",
+              ")"
+            ],
+            "formatString": "0.00%;-0.00%;0.00%",
+            "lineageTag": "535a5f29-0755-4b6b-b678-8c68cf6a58d5"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Monthly Performance",
+            "mode": "import",
+            "source": {
+              "expression": [
+                "let",
+                "    Source = Sql.Database(",
+                "        \"localhost\",",
+                "        \"IM_DW\"",
+                "    ),",
+                "",
+                "    // Extract validated monthly financial data.",
+                "    Finance = Source{",
+                "        [",
+                "            Schema = \"reporting\",",
+                "            Item = \"vw_MonthlyFinancials\"",
+                "        ]",
+                "    }[Data],",
+                "",
+                "    FinanceColumns = Table.SelectColumns(",
+                "        Finance,",
+                "        {",
+                "            \"YearMonthKey\",",
+                "            \"RevenueLKR\",",
+                "            \"COGSLKR\",",
+                "            \"GrossProfitLKR\",",
+                "            \"FreightCostLKR\",",
+                "            \"OperatingExpenseLKR\",",
+                "            \"ProductionLossLKR\"",
+                "        }",
+                "    ),",
+                "",
+                "    // Extract production operation metrics.",
+                "    Production = Source{",
+                "        [",
+                "            Schema = \"reporting\",",
+                "            Item = \"vw_ProductionOEEMonthly\"",
+                "        ]",
+                "    }[Data],",
+                "",
+                "    // Aggregate to one record per month.",
+                "    ProductionMonthly = Table.Group(",
+                "        Production,",
+                "        {\"YearMonthKey\"},",
+                "        {",
+                "            {",
+                "                \"PlannedMinutes\",",
+                "                each List.Sum([PlannedMinutes]),",
+                "                type number",
+                "            },",
+                "            {",
+                "                \"ProductiveIdealMinutes\",",
+                "                each List.Sum([ProductiveIdealMinutes]),",
+                "                type number",
+                "            },",
+                "            {",
+                "                \"ProducedQuantity\",",
+                "                each List.Sum([ProducedQuantity]),",
+                "                Int64.Type",
+                "            },",
+                "            {",
+                "                \"AcceptedQuantity\",",
+                "                each List.Sum([AcceptedQuantity]),",
+                "                Int64.Type",
+                "            }",
+                "        }",
+                "    ),",
+                "",
+                "    // Extract order-level fulfillment information.",
+                "    Fulfillment = Source{",
+                "        [",
+                "            Schema = \"reporting\",",
+                "            Item = \"vw_OrderFulfillment\"",
+                "        ]",
+                "    }[Data],",
+                "",
+                "    FulfillmentMonth = Table.AddColumn(",
+                "        Fulfillment,",
+                "        \"YearMonthKey\",",
+                "        each Number.IntegerDivide(",
+                "            [OrderDateKey],",
+                "            100",
+                "        ),",
+                "        Int64.Type",
+                "    ),",
+                "",
+                "    FulfillmentMonthly = Table.Group(",
+                "        FulfillmentMonth,",
+                "        {\"YearMonthKey\"},",
+                "        {",
+                "            {",
+                "                \"SalesOrders\",",
+                "                each Table.RowCount(_),",
+                "                Int64.Type",
+                "            },",
+                "            {",
+                "                \"OTIFEligibleOrders\",",
+                "                each List.Count(",
+                "                    List.Select(",
+                "                        [OTIFStatus],",
+                "                        (status) =>",
+                "                            List.Contains(",
+                "                                {\"Pass\", \"Fail\"},",
+                "                                status",
+                "                            )",
+                "                    )",
+                "                ),",
+                "                Int64.Type",
+                "            },",
+                "            {",
+                "                \"OTIFPassedOrders\",",
+                "                each List.Count(",
+                "                    List.Select(",
+                "                        [OTIFStatus],",
+                "                        (status) => status = \"Pass\"",
+                "                    )",
+                "                ),",
+                "                Int64.Type",
+                "            },",
+                "            {",
+                "                \"OverdueQuantity\",",
+                "                each List.Sum([OverdueQuantity]),",
+                "                Int64.Type",
+                "            }",
+                "        }",
+                "    ),",
+                "",
+                "    // Merge financial and production results.",
+                "    MergeProduction = Table.NestedJoin(",
+                "        FinanceColumns,",
+                "        {\"YearMonthKey\"},",
+                "        ProductionMonthly,",
+                "        {\"YearMonthKey\"},",
+                "        \"Production\",",
+                "        JoinKind.LeftOuter",
+                "    ),",
+                "",
+                "    ExpandProduction = Table.ExpandTableColumn(",
+                "        MergeProduction,",
+                "        \"Production\",",
+                "        {",
+                "            \"PlannedMinutes\",",
+                "            \"ProductiveIdealMinutes\",",
+                "            \"ProducedQuantity\",",
+                "            \"AcceptedQuantity\"",
+                "        }",
+                "    ),",
+                "",
+                "    // Merge order fulfillment results.",
+                "    MergeFulfillment = Table.NestedJoin(",
+                "        ExpandProduction,",
+                "        {\"YearMonthKey\"},",
+                "        FulfillmentMonthly,",
+                "        {\"YearMonthKey\"},",
+                "        \"Fulfillment\",",
+                "        JoinKind.LeftOuter",
+                "    ),",
+                "",
+                "    ExpandFulfillment = Table.ExpandTableColumn(",
+                "        MergeFulfillment,",
+                "        \"Fulfillment\",",
+                "        {",
+                "            \"SalesOrders\",",
+                "            \"OTIFEligibleOrders\",",
+                "            \"OTIFPassedOrders\",",
+                "            \"OverdueQuantity\"",
+                "        }",
+                "    ),",
+                "",
+                "    // Create a proper month-start date.",
+                "    AddMonth = Table.AddColumn(",
+                "        ExpandFulfillment,",
+                "        \"Month\",",
+                "        each #date(",
+                "            Number.IntegerDivide(",
+                "                [YearMonthKey],",
+                "                100",
+                "            ),",
+                "            Number.Mod(",
+                "                [YearMonthKey],",
+                "                100",
+                "            ),",
+                "            1",
+                "        ),",
+                "        type date",
+                "    ),",
+                "",
+                "    AddYear = Table.AddColumn(",
+                "        AddMonth,",
+                "        \"Year\",",
+                "        each Date.Year([Month]),",
+                "        Int64.Type",
+                "    ),",
+                "",
+                "    AddQuarter = Table.AddColumn(",
+                "        AddYear,",
+                "        \"Quarter\",",
+                "        each Date.QuarterOfYear([Month]),",
+                "        Int64.Type",
+                "    ),",
+                "",
+                "    // Apply appropriate financial data types.",
+                "    SetTypes = Table.TransformColumnTypes(",
+                "        AddQuarter,",
+                "        {",
+                "            {\"YearMonthKey\", Int64.Type},",
+                "            {\"RevenueLKR\", Currency.Type},",
+                "            {\"COGSLKR\", Currency.Type},",
+                "            {\"GrossProfitLKR\", Currency.Type},",
+                "            {\"FreightCostLKR\", Currency.Type},",
+                "            {\"OperatingExpenseLKR\", Currency.Type},",
+                "            {\"ProductionLossLKR\", Currency.Type}",
+                "        }",
+                "    ),",
+                "",
+                "    SortedRows = Table.Sort(",
+                "        SetTypes,",
+                "        {{\"Month\", Order.Ascending}}",
+                "    )",
+                "",
+                "in",
+                "    SortedRows"
+              ],
+              "type": "m"
+            }
+          }
+        ]
+      },
+      {
+        "name": "DateTableTemplate_229c5cd5-f93d-48be-93cb-f70390f85389",
+        "annotations": [
+          {
+            "name": "__PBI_TemplateDateTable",
+            "value": "true"
+          },
+          {
+            "name": "DefaultItem",
+            "value": "DateHierarchy"
+          }
+        ],
+        "columns": [
+          {
+            "name": "Date",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ],
+            "dataCategory": "PaddedDateTableDates",
+            "dataType": "dateTime",
+            "formatString": "General Date",
+            "isHidden": true,
+            "isNameInferred": true,
+            "lineageTag": "cefecbd6-a8e1-469d-8c94-a7281989e249",
+            "sourceColumn": "[Date]",
+            "summarizeBy": "none",
+            "type": "calculatedTableColumn"
+          },
+          {
+            "name": "Year",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              },
+              {
+                "name": "TemplateId",
+                "value": "Year"
+              }
+            ],
+            "dataCategory": "Years",
+            "dataType": "int64",
+            "expression": "YEAR([Date])",
+            "formatString": "0",
+            "isHidden": true,
+            "lineageTag": "05fcb784-ca1a-427e-b186-1cd9382c0c38",
+            "summarizeBy": "none",
+            "type": "calculated"
+          },
+          {
+            "name": "MonthNo",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              },
+              {
+                "name": "TemplateId",
+                "value": "MonthNumber"
+              }
+            ],
+            "dataCategory": "MonthOfYear",
+            "dataType": "int64",
+            "expression": "MONTH([Date])",
+            "formatString": "0",
+            "isHidden": true,
+            "lineageTag": "03f2d3f0-e5df-4e2a-8869-87b62d41a894",
+            "summarizeBy": "none",
+            "type": "calculated"
+          },
+          {
+            "name": "Month",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              },
+              {
+                "name": "TemplateId",
+                "value": "Month"
+              }
+            ],
+            "dataCategory": "Months",
+            "dataType": "string",
+            "expression": "FORMAT([Date], \"MMMM\")",
+            "isHidden": true,
+            "lineageTag": "2571e907-aea9-4ce1-88b7-a1354d62b16f",
+            "sortByColumn": "MonthNo",
+            "summarizeBy": "none",
+            "type": "calculated"
+          },
+          {
+            "name": "QuarterNo",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              },
+              {
+                "name": "TemplateId",
+                "value": "QuarterNumber"
+              }
+            ],
+            "dataCategory": "QuarterOfYear",
+            "dataType": "int64",
+            "expression": "INT(([MonthNo] + 2) / 3)",
+            "formatString": "0",
+            "isHidden": true,
+            "lineageTag": "dd4b58dd-6859-4ebf-a1c5-98a792ef446e",
+            "summarizeBy": "none",
+            "type": "calculated"
+          },
+          {
+            "name": "Quarter",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              },
+              {
+                "name": "TemplateId",
+                "value": "Quarter"
+              }
+            ],
+            "dataCategory": "Quarters",
+            "dataType": "string",
+            "expression": "\"Qtr \" & [QuarterNo]",
+            "isHidden": true,
+            "lineageTag": "40c5df66-5c35-4333-8faf-ec7ed71c2f09",
+            "sortByColumn": "QuarterNo",
+            "summarizeBy": "none",
+            "type": "calculated"
+          },
+          {
+            "name": "Day",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              },
+              {
+                "name": "TemplateId",
+                "value": "Day"
+              }
+            ],
+            "dataCategory": "DayOfMonth",
+            "dataType": "int64",
+            "expression": "DAY([Date])",
+            "formatString": "0",
+            "isHidden": true,
+            "lineageTag": "eca5910e-1db6-4ac9-aba8-6a0e8a601e45",
+            "summarizeBy": "none",
+            "type": "calculated"
+          }
+        ],
+        "hierarchies": [
+          {
+            "name": "Date Hierarchy",
+            "annotations": [
+              {
+                "name": "TemplateId",
+                "value": "DateHierarchy"
+              }
+            ],
+            "levels": [
+              {
+                "name": "Year",
+                "column": "Year",
+                "lineageTag": "20f70709-3af5-4b0c-b667-440223212c57",
+                "ordinal": 0
+              },
+              {
+                "name": "Quarter",
+                "column": "Quarter",
+                "lineageTag": "8e97e5a2-7a7e-4909-8fe9-3a11e947580b",
+                "ordinal": 1
+              },
+              {
+                "name": "Month",
+                "column": "Month",
+                "lineageTag": "6fe80d46-77da-4b71-bbdb-992520147da7",
+                "ordinal": 2
+              },
+              {
+                "name": "Day",
+                "column": "Day",
+                "lineageTag": "9277d84a-cfd0-4920-9394-f97fe4e1b0eb",
+                "ordinal": 3
+              }
+            ],
+            "lineageTag": "a37793a8-77c5-48be-bb23-97585c18172a"
+          }
+        ],
+        "isHidden": true,
+        "isPrivate": true,
+        "lineageTag": "fde90d5b-01c9-40e6-94d7-3bf08a58a024",
+        "partitions": [
+          {
+            "name": "DateTableTemplate_229c5cd5-f93d-48be-93cb-f70390f85389",
+            "mode": "import",
+            "source": {
+              "expression": "Calendar(Date(2015,1,1), Date(2015,1,1))",
+              "type": "calculated"
+            }
+          }
+        ]
+      },
+      {
+        "name": "LocalDateTable_d69c099d-a4b7-4026-84a6-c883c50f8d1f",
+        "annotations": [
+          {
+            "name": "__PBI_LocalDateTable",
+            "value": "true"
+          }
+        ],
+        "columns": [
+          {
+            "name": "Date",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ],
+            "dataCategory": "PaddedDateTableDates",
+            "dataType": "dateTime",
+            "formatString": "General Date",
+            "isHidden": true,
+            "isNameInferred": true,
+            "lineageTag": "100ab407-13d6-4ec6-a1bd-75f29ab4b89d",
+            "sourceColumn": "[Date]",
+            "summarizeBy": "none",
+            "type": "calculatedTableColumn"
+          },
+          {
+            "name": "Year",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              },
+              {
+                "name": "TemplateId",
+                "value": "Year"
+              }
+            ],
+            "dataCategory": "Years",
+            "dataType": "int64",
+            "expression": "YEAR([Date])",
+            "formatString": "0",
+            "isHidden": true,
+            "lineageTag": "38e454d8-3a56-4043-a572-89282f194c26",
+            "summarizeBy": "none",
+            "type": "calculated"
+          },
+          {
+            "name": "MonthNo",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              },
+              {
+                "name": "TemplateId",
+                "value": "MonthNumber"
+              }
+            ],
+            "dataCategory": "MonthOfYear",
+            "dataType": "int64",
+            "expression": "MONTH([Date])",
+            "formatString": "0",
+            "isHidden": true,
+            "lineageTag": "bff5498f-11dd-4d9c-a421-a53933b394cf",
+            "summarizeBy": "none",
+            "type": "calculated"
+          },
+          {
+            "name": "Month",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              },
+              {
+                "name": "TemplateId",
+                "value": "Month"
+              }
+            ],
+            "dataCategory": "Months",
+            "dataType": "string",
+            "expression": "FORMAT([Date], \"MMMM\")",
+            "isHidden": true,
+            "lineageTag": "228b64eb-77d6-4bd1-88a8-53966025b06b",
+            "sortByColumn": "MonthNo",
+            "summarizeBy": "none",
+            "type": "calculated"
+          },
+          {
+            "name": "QuarterNo",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              },
+              {
+                "name": "TemplateId",
+                "value": "QuarterNumber"
+              }
+            ],
+            "dataCategory": "QuarterOfYear",
+            "dataType": "int64",
+            "expression": "INT(([MonthNo] + 2) / 3)",
+            "formatString": "0",
+            "isHidden": true,
+            "lineageTag": "1d3e2fb3-8f2a-4ff7-b2a0-f79573c413b4",
+            "summarizeBy": "none",
+            "type": "calculated"
+          },
+          {
+            "name": "Quarter",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              },
+              {
+                "name": "TemplateId",
+                "value": "Quarter"
+              }
+            ],
+            "dataCategory": "Quarters",
+            "dataType": "string",
+            "expression": "\"Qtr \" & [QuarterNo]",
+            "isHidden": true,
+            "lineageTag": "3b491081-dfdb-4fbb-94dc-9d11546f27d0",
+            "sortByColumn": "QuarterNo",
+            "summarizeBy": "none",
+            "type": "calculated"
+          },
+          {
+            "name": "Day",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              },
+              {
+                "name": "TemplateId",
+                "value": "Day"
+              }
+            ],
+            "dataCategory": "DayOfMonth",
+            "dataType": "int64",
+            "expression": "DAY([Date])",
+            "formatString": "0",
+            "isHidden": true,
+            "lineageTag": "4c49d846-5071-432a-afc6-198867caf4c6",
+            "summarizeBy": "none",
+            "type": "calculated"
+          }
+        ],
+        "hierarchies": [
+          {
+            "name": "Date Hierarchy",
+            "annotations": [
+              {
+                "name": "TemplateId",
+                "value": "DateHierarchy"
+              }
+            ],
+            "levels": [
+              {
+                "name": "Year",
+                "column": "Year",
+                "lineageTag": "3a40e52f-0fb8-459a-9673-da40270deea2",
+                "ordinal": 0
+              },
+              {
+                "name": "Quarter",
+                "column": "Quarter",
+                "lineageTag": "b9d3e251-bf7d-4ab9-893c-18dee1ada1fb",
+                "ordinal": 1
+              },
+              {
+                "name": "Month",
+                "column": "Month",
+                "lineageTag": "92823dda-aebf-4640-89a6-9316864d39b9",
+                "ordinal": 2
+              },
+              {
+                "name": "Day",
+                "column": "Day",
+                "lineageTag": "2df99651-91df-487d-951b-b0fc5b83abc6",
+                "ordinal": 3
+              }
+            ],
+            "lineageTag": "68326f88-229c-4096-8893-9e70e147ec19"
+          }
+        ],
+        "isHidden": true,
+        "lineageTag": "2df6b3bd-4e1b-4fb1-bf95-b6fb478c7f7e",
+        "partitions": [
+          {
+            "name": "LocalDateTable_d69c099d-a4b7-4026-84a6-c883c50f8d1f",
+            "mode": "import",
+            "source": {
+              "expression": "Calendar(Date(Year(MIN('Monthly Performance'[Month])), 1, 1), Date(Year(MAX('Monthly Performance'[Month])), 12, 31))",
+              "type": "calculated"
+            }
+          }
+        ],
+        "showAsVariationsOnly": true
+      }
+    ]
+  }
+}

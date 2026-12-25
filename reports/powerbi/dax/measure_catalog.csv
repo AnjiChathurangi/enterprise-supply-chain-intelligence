@@ -1,0 +1,120 @@
+﻿table,measure,display_folder,format_string,description,expression
+BillOfMaterials,BOM Components,Reference,"#,0",,COUNTROWS('BillOfMaterials')
+DepartmentBudget,Budget LKR,Budget,"#,0.00;(#,0.00);0.00",,SUM('DepartmentBudget'[BudgetAmountLKR])
+ExchangeRate,Average FX Rate,Reference,"#,0.###",,"IF(HASONEVALUE('Currency'[CurrencyCode]), AVERAGE('ExchangeRate'[ExchangeRate]))"
+ExchangeRate,FX Rate Records,Reference,"#,0",,COUNTROWS('ExchangeRate')
+GoodsReceipt,GRN Accepted Quantity,Receipts,"#,0.###",Blank across mixed units of measure.,"IF(HASONEVALUE('GoodsReceipt'[UnitOfMeasure]), SUM('GoodsReceipt'[AcceptedQuantity]))"
+GoodsReceipt,GRN Received Quantity,Receipts,"#,0.###",Blank across mixed units of measure.,"IF(HASONEVALUE('GoodsReceipt'[UnitOfMeasure]), SUM('GoodsReceipt'[ReceivedQuantity]))"
+GoodsReceipt,GRN Rejected Quantity,Receipts,"#,0.###",Blank across mixed units of measure.,"IF(HASONEVALUE('GoodsReceipt'[UnitOfMeasure]), SUM('GoodsReceipt'[RejectedQuantity]))"
+GoodsReceipt,GRN Rejection %,Receipts,0.00%;(0.00%);0.00%,,"DIVIDE([GRN Rejected Quantity], [GRN Received Quantity])"
+GoodsReceipt,Receipt Items,Receipts,"#,0",,COUNTROWS('GoodsReceipt')
+GoodsReceipt,Received Value LKR,Receipts,"#,0.00;(#,0.00);0.00",,SUM('GoodsReceipt'[ReceivedValueLKR])
+InboundDelivery,Inbound Deliveries by Actual Date,Date Roles,"#,0",,"CALCULATE([Completed Inbound Deliveries], USERELATIONSHIP('InboundDelivery'[ActualDeliveryDateKey], 'Calendar'[DateKey]))"
+InboundDelivery,Average Supplier Lead Time Days,Supplier Delivery,"#,0.###",,"VAR Cutoff = [Reporting Cutoff Key] RETURN CALCULATE(AVERAGE('InboundDelivery'[DeliveryLeadTimeDays]), 'InboundDelivery'[IsDelivered] = TRUE(), 'InboundDelivery'[ActualDeliveryDateKey] > 0, 'InboundDelivery'[ActualDeliveryDateKey] <= Cutoff)"
+InboundDelivery,Completed Inbound Deliveries,Supplier Delivery,"#,0",,"VAR Cutoff = [Reporting Cutoff Key] RETURN CALCULATE(COUNTROWS('InboundDelivery'), 'InboundDelivery'[IsDelivered] = TRUE(), 'InboundDelivery'[ActualDeliveryDateKey] > 0, 'InboundDelivery'[ActualDeliveryDateKey] <= Cutoff)"
+InboundDelivery,Inbound Deliveries,Supplier Delivery,"#,0",,COUNTROWS('InboundDelivery')
+InboundDelivery,On Time Inbound Deliveries,Supplier Delivery,"#,0",,"VAR Cutoff = [Reporting Cutoff Key] RETURN CALCULATE(COUNTROWS('InboundDelivery'), 'InboundDelivery'[IsDelivered] = TRUE(), 'InboundDelivery'[ActualDeliveryDateKey] > 0, 'InboundDelivery'[ActualDeliveryDateKey] <= Cutoff, 'InboundDelivery'[IsOnTime] = TRUE())"
+InboundDelivery,Supplier On Time %,Supplier Delivery,0.00%;(0.00%);0.00%,,"DIVIDE([On Time Inbound Deliveries], [Completed Inbound Deliveries])"
+Inventory Replenishment,Inventory Policies at Cutoff,Replenishment,"#,0",,COUNTROWS('Inventory Replenishment')
+Inventory Replenishment,Recommended Reorder Quantity,Replenishment,"#,0.###",Blank across mixed units of measure.,"IF(HASONEVALUE('Inventory Replenishment'[UnitOfMeasure]), SUM('Inventory Replenishment'[RecommendedOrderQuantity]))"
+Inventory Replenishment,Reorder Positions,Replenishment,"#,0",,"CALCULATE(COUNTROWS('Inventory Replenishment'), 'Inventory Replenishment'[ReplenishmentStatus] = ""Reorder"")"
+InventoryMovement,Inventory Inflow Value LKR,Movements,"#,0.00;(#,0.00);0.00",,"CALCULATE(SUM('InventoryMovement'[MovementValueLKR]), 'InventoryMovement'[Direction] = ""IN"")"
+InventoryMovement,Inventory Movements,Movements,"#,0",,COUNTROWS('InventoryMovement')
+InventoryMovement,Inventory Outflow Value LKR,Movements,"#,0.00;(#,0.00);0.00",,"CALCULATE(SUM('InventoryMovement'[MovementValueLKR]), 'InventoryMovement'[Direction] = ""OUT"")"
+InventorySnapshot,Inventory Positions,Balances,"#,0",,"VAR LastSnapshot = [Latest Snapshot Key] RETURN IF(NOT ISBLANK(LastSnapshot), CALCULATE(COUNTROWS('InventorySnapshot'), REMOVEFILTERS('Calendar'), 'InventorySnapshot'[SnapshotDateKey] = LastSnapshot))"
+InventorySnapshot,Inventory Value LKR,Balances,"#,0.00;(#,0.00);0.00",,"VAR LastSnapshot = [Latest Snapshot Key] RETURN IF(NOT ISBLANK(LastSnapshot), CALCULATE(SUM('InventorySnapshot'[InventoryValueLKR]), REMOVEFILTERS('Calendar'), 'InventorySnapshot'[SnapshotDateKey] = LastSnapshot))"
+InventorySnapshot,Latest Snapshot Key,Balances,"#,0","Common snapshot date, not a sum of stock across dates.","VAR Cutoff = MIN(MAX('Calendar'[DateKey]), [Reporting Cutoff Key]) RETURN IF(MIN('Calendar'[DateKey]) <= [Reporting Cutoff Key], CALCULATE(MAX('InventorySnapshot'[SnapshotDateKey]), REMOVEFILTERS('InventorySnapshot'), REMOVEFILTERS('Calendar'), 'InventorySnapshot'[SnapshotDateKey] <= Cutoff))"
+InventorySnapshot,Stock Quantity,Balances,"#,0.###",,"VAR LastSnapshot = [Latest Snapshot Key] RETURN IF(NOT ISBLANK(LastSnapshot), CALCULATE(IF(HASONEVALUE('InventorySnapshot'[UnitOfMeasure]), SUM('InventorySnapshot'[StockQuantity])), REMOVEFILTERS('Calendar'), 'InventorySnapshot'[SnapshotDateKey] = LastSnapshot))"
+InventorySnapshot,Zero Stock Positions,Balances,"#,0",,"VAR LastSnapshot = [Latest Snapshot Key] RETURN IF(NOT ISBLANK(LastSnapshot), CALCULATE(CALCULATE(COUNTROWS('InventorySnapshot'), 'InventorySnapshot'[StockQuantity] = 0), REMOVEFILTERS('Calendar'), 'InventorySnapshot'[SnapshotDateKey] = LastSnapshot))"
+MaterialConsumption,Consumed Quantity,Material Consumption,"#,0.###",Blank across mixed units of measure.,"IF(HASONEVALUE('MaterialConsumption'[UnitOfMeasure]), SUM('MaterialConsumption'[ConsumedQuantity]))"
+MaterialConsumption,Material Consumption Cost LKR,Material Consumption,"#,0.00;(#,0.00);0.00",,SUM('MaterialConsumption'[ConsumptionCostLKR])
+OperatingExpense,Budget Utilization %,Budget,0.00%;(0.00%);0.00%,,"DIVIDE([Operating Expense LKR], [Budget LKR])"
+OperatingExpense,Budget Variance %,Budget,0.00%;(0.00%);0.00%,,"DIVIDE([Budget Variance LKR], [Budget LKR])"
+OperatingExpense,Budget Variance LKR,Budget,"#,0.00;(#,0.00);0.00",,[Operating Expense LKR] - [Budget LKR]
+OperatingExpense,Operating Expense LKR,Budget,"#,0.00;(#,0.00);0.00",,SUM('OperatingExpense'[ExpenseAmountLKR])
+Order Fulfillment,OTIF %,OTIF,0.00%;(0.00%);0.00%,,"DIVIDE([OTIF Passed Orders], [OTIF Eligible Orders])"
+Order Fulfillment,OTIF Eligible Orders,OTIF,"#,0",,"IF(NOT (ISFILTERED('Product') || ISFILTERED('Factory') || ISFILTERED('Warehouse') || ISFILTERED('Currency') || ISFILTERED('SalesOrder')), CALCULATE(COUNTROWS('Order Fulfillment'), 'Order Fulfillment'[OTIFStatus] IN {""Pass"",""Fail""}))"
+Order Fulfillment,OTIF Passed Orders,OTIF,"#,0",,"IF(NOT (ISFILTERED('Product') || ISFILTERED('Factory') || ISFILTERED('Warehouse') || ISFILTERED('Currency') || ISFILTERED('SalesOrder')), CALCULATE(COUNTROWS('Order Fulfillment'), 'Order Fulfillment'[OTIFStatus] = ""Pass""))"
+Order Fulfillment,Overdue Units,OTIF,"#,0",,"IF(NOT (ISFILTERED('Product') || ISFILTERED('Factory') || ISFILTERED('Warehouse') || ISFILTERED('Currency') || ISFILTERED('SalesOrder')), SUM('Order Fulfillment'[OverdueQuantity]))"
+OutboundDelivery,Outbound Deliveries,Dispatch,"#,0",,DISTINCTCOUNT('OutboundDelivery'[OutboundDeliveryID])
+OutboundDelivery,Outbound Dispatched Units,Dispatch,"#,0",,SUM('OutboundDelivery'[DispatchedQuantity])
+ProductionOperation,Availability %,OEE,0.00%;(0.00%);0.00%,,"DIVIDE([Operating Minutes], [OEE Planned Minutes])"
+ProductionOperation,Downtime Minutes,OEE,"#,0.###",,SUM('ProductionOperation'[DowntimeMinutes])
+ProductionOperation,Ideal Production Minutes,OEE,"#,0.###",,"SUMX('ProductionOperation', 'ProductionOperation'[IdealCycleTimeMinutes] * 'ProductionOperation'[ProducedQuantity])"
+ProductionOperation,Idle Minutes,OEE,"#,0.###",,SUM('ProductionOperation'[IdleMinutes])
+ProductionOperation,OEE %,OEE,0.00%;(0.00%);0.00%,,"DIVIDE([Productive Ideal Minutes], [OEE Planned Minutes])"
+ProductionOperation,OEE Planned Minutes,OEE,"#,0.###",,SUM('ProductionOperation'[PlannedMinutes])
+ProductionOperation,Operating Minutes,OEE,"#,0.###",,SUM('ProductionOperation'[OperatingMinutes])
+ProductionOperation,Performance %,OEE,0.00%;(0.00%);0.00%,,"DIVIDE([Ideal Production Minutes], [Operating Minutes])"
+ProductionOperation,Productive Ideal Minutes,OEE,"#,0.###",,"SUMX('ProductionOperation', 'ProductionOperation'[IdealCycleTimeMinutes] * 'ProductionOperation'[AcceptedQuantity])"
+ProductionOperation,Time Weighted Quality %,OEE,0.00%;(0.00%);0.00%,,"DIVIDE([Productive Ideal Minutes], [Ideal Production Minutes])"
+ProductionOperation,Unit Quality %,OEE,0.00%;(0.00%);0.00%,,"DIVIDE(SUM('ProductionOperation'[AcceptedQuantity]), SUM('ProductionOperation'[ProducedQuantity]))"
+ProductionOrder,Cost per Good Unit LKR,Cost,"#,0.00;(#,0.00);0.00",,"DIVIDE([Production Cost LKR], [Accepted Units])"
+ProductionOrder,Production Cost LKR,Cost,"#,0.00;(#,0.00);0.00",,SUM('ProductionOrder'[TotalProductionCostLKR])
+ProductionOrder,Production Labour Cost LKR,Cost,"#,0.00;(#,0.00);0.00",,SUM('ProductionOrder'[LabourCostLKR])
+ProductionOrder,Production Loss LKR,Cost,"#,0.00;(#,0.00);0.00",,SUM('ProductionOrder'[ProductionLossLKR])
+ProductionOrder,Production Material Cost LKR,Cost,"#,0.00;(#,0.00);0.00",,SUM('ProductionOrder'[MaterialCostLKR])
+ProductionOrder,Production Overhead Cost LKR,Cost,"#,0.00;(#,0.00);0.00",,SUM('ProductionOrder'[OverheadCostLKR])
+ProductionOrder,Accepted Units,Output,"#,0",,SUM('ProductionOrder'[AcceptedQuantity])
+ProductionOrder,Plan Attainment %,Output,0.00%;(0.00%);0.00%,,"DIVIDE([Produced Units], [Planned Production])"
+ProductionOrder,Planned Production,Output,"#,0",,SUM('ProductionOrder'[PlannedQuantity])
+ProductionOrder,Produced Units,Output,"#,0",,SUM('ProductionOrder'[ProducedQuantity])
+ProductionOrder,Production Orders,Output,"#,0",,COUNTROWS('ProductionOrder')
+ProductionOrder,Rejected Units,Output,"#,0",,SUM('ProductionOrder'[RejectedQuantity])
+ProductionOrder,Rejection %,Output,0.00%;(0.00%);0.00%,,"DIVIDE([Rejected Units], [Produced Units])"
+ProductionPlan,Plan Quantity,Planning,"#,0",,SUM('ProductionPlan'[PlannedQuantity])
+ProductionPlan,Production Plans,Planning,"#,0",,COUNTROWS('ProductionPlan')
+PurchaseOrder,PO Accepted Quantity,Procurement,"#,0.###",Blank across mixed units of measure.,"IF(HASONEVALUE('PurchaseOrder'[UnitOfMeasure]), SUM('PurchaseOrder'[AcceptedQuantity]))"
+PurchaseOrder,PO Ordered Quantity,Procurement,"#,0.###",Blank across mixed units of measure.,"IF(HASONEVALUE('PurchaseOrder'[UnitOfMeasure]), SUM('PurchaseOrder'[OrderedQuantity]))"
+PurchaseOrder,PO Outstanding Quantity,Procurement,"#,0.###",Blank across mixed units of measure.,"IF(HASONEVALUE('PurchaseOrder'[UnitOfMeasure]), SUM('PurchaseOrder'[OutstandingQuantity]))"
+PurchaseOrder,PO Receipt Fulfillment %,Procurement,0.00%;(0.00%);0.00%,,"DIVIDE([PO Received Quantity], [PO Ordered Quantity])"
+PurchaseOrder,PO Received Quantity,Procurement,"#,0.###",Blank across mixed units of measure.,"IF(HASONEVALUE('PurchaseOrder'[UnitOfMeasure]), SUM('PurchaseOrder'[ReceivedQuantity]))"
+PurchaseOrder,Procurement Value LKR,Procurement,"#,0.00;(#,0.00);0.00",,SUM('PurchaseOrder'[PurchaseAmountLKR])
+PurchaseOrder,Purchase Orders,Procurement,"#,0",,DISTINCTCOUNT('PurchaseOrder'[PurchaseOrderID])
+QualityDefect,Defect Quantity,Defects,"#,0.###",Blank across mixed units of measure.,"IF(HASONEVALUE('QualityDefect'[UnitOfMeasure]), SUM('QualityDefect'[DefectQuantity]))"
+QualityDefect,Defect Records,Defects,"#,0",,COUNTROWS('QualityDefect')
+QualityDefect,Defect Share %,Defects,0.00%;(0.00%);0.00%,,"DIVIDE([Defect Quantity], CALCULATE([Defect Quantity], REMOVEFILTERS('DefectCategory')))"
+QualityInspection,Inspected Quantity,Quality,"#,0.###",Blank across mixed units of measure.,"IF(HASONEVALUE('QualityInspection'[UnitOfMeasure]), SUM('QualityInspection'[InspectedQuantity]))"
+QualityInspection,Inspection Rejected Quantity,Quality,"#,0.###",Blank across mixed units of measure.,"IF(HASONEVALUE('QualityInspection'[UnitOfMeasure]), SUM('QualityInspection'[RejectedQuantity]))"
+QualityInspection,Inspection Rejection %,Quality,0.00%;(0.00%);0.00%,,"DIVIDE([Inspection Rejected Quantity], [Inspected Quantity])"
+QualityInspection,Quality Inspections,Quality,"#,0",,COUNTROWS('QualityInspection')
+Reporting Context,Reporting Cutoff Date,Context,yyyy-MM-dd,,MAX('Reporting Context'[AsOfDate])
+Reporting Context,Reporting Cutoff Key,Context,"#,0",,MAX('Reporting Context'[AsOfDateKey])
+SalesInvoice,Operating Margin %,Enterprise Finance,0.00%;(0.00%);0.00%,,"DIVIDE([Operating Profit LKR], [Revenue LKR])"
+SalesInvoice,Operating Profit LKR,Enterprise Finance,"#,0.00;(#,0.00);0.00",Uses only Calendar and Factory as conformed reporting dimensions.,"IF(NOT (ISFILTERED('Currency') || ISFILTERED('Customer') || ISFILTERED('DefectCategory') || ISFILTERED('Department') || ISFILTERED('ExpenseCategory') || ISFILTERED('Geography') || ISFILTERED('InspectionType') || ISFILTERED('Item') || ISFILTERED('Material') || ISFILTERED('MovementType') || ISFILTERED('Product') || ISFILTERED('ProductionLine') || ISFILTERED('Supplier') || ISFILTERED('TransportMode') || ISFILTERED('Warehouse') || ISFILTERED('DepartmentBudget') || ISFILTERED('GoodsReceipt') || ISFILTERED('InboundDelivery') || ISFILTERED('InventoryMovement') || ISFILTERED('InventoryPolicy') || ISFILTERED('InventorySnapshot') || ISFILTERED('MaterialConsumption') || ISFILTERED('OperatingExpense') || ISFILTERED('OutboundDelivery') || ISFILTERED('ProductionOperation') || ISFILTERED('ProductionOrder') || ISFILTERED('ProductionPlan') || ISFILTERED('PurchaseOrder') || ISFILTERED('QualityDefect') || ISFILTERED('QualityInspection') || ISFILTERED('SalesInvoice') || ISFILTERED('SalesOrder') || ISFILTERED('Shipment') || ISFILTERED('BillOfMaterials') || ISFILTERED('ExchangeRate') || ISFILTERED('SupplierMaterial') || ISFILTERED('Order Fulfillment') || ISFILTERED('Inventory Replenishment')), [Gross Profit LKR] - [Freight Cost LKR] - [Operating Expense LKR] - [Production Loss LKR])"
+SalesInvoice,COGS LKR,Revenue,"#,0.00;(#,0.00);0.00",,SUM('SalesInvoice'[COGSLKR])
+SalesInvoice,Gross Margin %,Revenue,0.00%;(0.00%);0.00%,,"DIVIDE([Gross Profit LKR], [Revenue LKR])"
+SalesInvoice,Gross Profit LKR,Revenue,"#,0.00;(#,0.00);0.00",,SUM('SalesInvoice'[GrossProfitLKR])
+SalesInvoice,Invoice Count,Revenue,"#,0",,COUNTROWS('SalesInvoice')
+SalesInvoice,Invoiced Units,Revenue,"#,0",,SUM('SalesInvoice'[InvoicedQuantity])
+SalesInvoice,Revenue LKR,Revenue,"#,0.00;(#,0.00);0.00",,SUM('SalesInvoice'[RevenueLKR])
+SalesInvoice,Gross Profit Prior Year LKR,Time Intelligence,"#,0.00;(#,0.00);0.00",,"CALCULATE([Gross Profit LKR], SAMEPERIODLASTYEAR('Calendar'[FullDate]))"
+SalesInvoice,Gross Profit YTD LKR,Time Intelligence,"#,0.00;(#,0.00);0.00",,"IF(NOT ISBLANK([Gross Profit LKR]), CALCULATE([Gross Profit LKR], DATESYTD('Calendar'[FullDate])))"
+SalesInvoice,Gross Profit YoY %,Time Intelligence,0.00%;(0.00%);0.00%,,"VAR Prior = [Gross Profit Prior Year LKR] RETURN IF(NOT ISBLANK([Gross Profit LKR]), DIVIDE([Gross Profit LKR] - Prior, Prior))"
+SalesInvoice,Operating Profit Prior Year LKR,Time Intelligence,"#,0.00;(#,0.00);0.00",,"CALCULATE([Operating Profit LKR], SAMEPERIODLASTYEAR('Calendar'[FullDate]))"
+SalesInvoice,Operating Profit YTD LKR,Time Intelligence,"#,0.00;(#,0.00);0.00",,"IF(NOT ISBLANK([Operating Profit LKR]), CALCULATE([Operating Profit LKR], DATESYTD('Calendar'[FullDate])))"
+SalesInvoice,Operating Profit YoY %,Time Intelligence,0.00%;(0.00%);0.00%,,"VAR Prior = [Operating Profit Prior Year LKR] RETURN IF(NOT ISBLANK([Operating Profit LKR]), DIVIDE([Operating Profit LKR] - Prior, Prior))"
+SalesInvoice,Revenue Prior Year LKR,Time Intelligence,"#,0.00;(#,0.00);0.00",,"CALCULATE([Revenue LKR], SAMEPERIODLASTYEAR('Calendar'[FullDate]))"
+SalesInvoice,Revenue Rolling 12 Months LKR,Time Intelligence,"#,0.00;(#,0.00);0.00",,"VAR EndDate = MIN(MAX('Calendar'[FullDate]), [Reporting Cutoff Date]) RETURN IF(MIN('Calendar'[FullDate]) <= [Reporting Cutoff Date], CALCULATE([Revenue LKR], DATESINPERIOD('Calendar'[FullDate], EndDate, -12, MONTH)))"
+SalesInvoice,Revenue YTD LKR,Time Intelligence,"#,0.00;(#,0.00);0.00",,"IF(NOT ISBLANK([Revenue LKR]), CALCULATE([Revenue LKR], DATESYTD('Calendar'[FullDate])))"
+SalesInvoice,Revenue YoY %,Time Intelligence,0.00%;(0.00%);0.00%,,"VAR Prior = [Revenue Prior Year LKR] RETURN IF(NOT ISBLANK([Revenue LKR]), DIVIDE([Revenue LKR] - Prior, Prior))"
+SalesOrder,Average Order Value LKR,Demand,"#,0.00;(#,0.00);0.00",,"DIVIDE([Order Value LKR], [Sales Orders])"
+SalesOrder,Delivered Units,Demand,"#,0",,SUM('SalesOrder'[DeliveredQuantity])
+SalesOrder,Delivery Fulfillment %,Demand,0.00%;(0.00%);0.00%,,"DIVIDE([Delivered Units], [Ordered Units])"
+SalesOrder,Dispatch Fulfillment %,Demand,0.00%;(0.00%);0.00%,,"DIVIDE([Dispatched Units], [Ordered Units])"
+SalesOrder,Dispatched Units,Demand,"#,0",,SUM('SalesOrder'[DispatchedQuantity])
+SalesOrder,In Transit Units,Demand,"#,0",,[Dispatched Units] - [Delivered Units]
+SalesOrder,Order Value LKR,Demand,"#,0.00;(#,0.00);0.00",,SUM('SalesOrder'[OrderAmountLKR])
+SalesOrder,Ordered Units,Demand,"#,0",,SUM('SalesOrder'[OrderedQuantity])
+SalesOrder,Outstanding Units,Demand,"#,0",,SUM('SalesOrder'[OutstandingQuantity])
+SalesOrder,Sales Orders,Demand,"#,0",,DISTINCTCOUNT('SalesOrder'[SalesOrderID])
+SalesOrder,Undelivered Units,Demand,"#,0",,[Ordered Units] - [Delivered Units]
+Shipment,Shipments by Arrival Date,Date Roles,"#,0",,"CALCULATE([Completed Shipments], USERELATIONSHIP('Shipment'[ActualArrivalDateKey], 'Calendar'[DateKey]))"
+Shipment,Average Delivery Lead Time Days,Logistics,"#,0.###",,"VAR Cutoff = [Reporting Cutoff Key] RETURN CALCULATE(AVERAGE('Shipment'[ShipmentLeadTimeDays]), 'Shipment'[IsDelivered] = TRUE(), 'Shipment'[ActualArrivalDateKey] > 0, 'Shipment'[ActualArrivalDateKey] <= Cutoff)"
+Shipment,Average Freight LKR,Logistics,"#,0.00;(#,0.00);0.00",,"DIVIDE([Freight Cost LKR], [Shipments])"
+Shipment,Completed Shipments,Logistics,"#,0",,"VAR Cutoff = [Reporting Cutoff Key] RETURN CALCULATE(COUNTROWS('Shipment'), 'Shipment'[IsDelivered] = TRUE(), 'Shipment'[ActualArrivalDateKey] > 0, 'Shipment'[ActualArrivalDateKey] <= Cutoff)"
+Shipment,Freight Cost LKR,Logistics,"#,0.00;(#,0.00);0.00",,SUM('Shipment'[FreightCostLKR])
+Shipment,On Time Shipments,Logistics,"#,0",,"VAR Cutoff = [Reporting Cutoff Key] RETURN CALCULATE(COUNTROWS('Shipment'), 'Shipment'[IsDelivered] = TRUE(), 'Shipment'[ActualArrivalDateKey] > 0, 'Shipment'[ActualArrivalDateKey] <= Cutoff, 'Shipment'[IsOnTime] = TRUE())"
+Shipment,Shipment On Time %,Logistics,0.00%;(0.00%);0.00%,,"DIVIDE([On Time Shipments], [Completed Shipments])"
+Shipment,Shipments,Logistics,"#,0",,COUNTROWS('Shipment')
+SupplierMaterial,Supplier Material Relationships,Reference,"#,0",,COUNTROWS('SupplierMaterial')

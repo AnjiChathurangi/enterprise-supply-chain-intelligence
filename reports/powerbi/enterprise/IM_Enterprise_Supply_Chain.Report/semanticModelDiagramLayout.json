@@ -1,0 +1,514 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 10,
+            "y": 1530.5805114460454
+          },
+          "nodeIndex": "BillOfMaterials",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1324.891531583125,
+            "y": 2174.0527229198651
+          },
+          "nodeIndex": "Calendar",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 197.47419511755129,
+            "y": 1891.5232559431415
+          },
+          "nodeIndex": "Currency",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1618.1528894935907,
+            "y": 1955.0533366872339
+          },
+          "nodeIndex": "Customer",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 3282.7234231462071,
+            "y": 1486.4631284279203
+          },
+          "nodeIndex": "DefectCategory",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 69.688212782541768,
+            "y": 1190.17358875849
+          },
+          "nodeIndex": "Department",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 724.541691426593,
+            "y": 1064.0842455618231
+          },
+          "nodeIndex": "DepartmentBudget",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 351.31642033810317,
+            "y": 2127.560642654174
+          },
+          "nodeIndex": "ExchangeRate",
+          "size": {
+            "height": 296,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 586.4204231110989,
+            "y": 875.06834677793
+          },
+          "nodeIndex": "ExpenseCategory",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1825.6615697359484,
+            "y": 1591.3312236469187
+          },
+          "nodeIndex": "Factory",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1164.9906796731939,
+            "y": 3566.174203083312
+          },
+          "nodeIndex": "Geography",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1112.5101854810532,
+            "y": 3206.3444960056872
+          },
+          "nodeIndex": "GoodsReceipt",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1408.1127502068573,
+            "y": 2897.1229696937653
+          },
+          "nodeIndex": "InboundDelivery",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2773.0851415697289,
+            "y": 1078.9164890757224
+          },
+          "nodeIndex": "InspectionType",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1189.1216942967339,
+            "y": 2537.4067740148739
+          },
+          "nodeIndex": "Inventory Replenishment",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2530.8512544648552,
+            "y": 1947.1944196174875
+          },
+          "nodeIndex": "InventoryMovement",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 896.340056731193,
+            "y": 2846.5929484973035
+          },
+          "nodeIndex": "InventoryPolicy",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2408.1997937064502,
+            "y": 1582.7996696195632
+          },
+          "nodeIndex": "InventorySnapshot",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2986.8731845535535,
+            "y": 1631.9427369290265
+          },
+          "nodeIndex": "Item",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 595.38446224944607,
+            "y": 2485.7032854884033
+          },
+          "nodeIndex": "Material",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1236.7390747728095,
+            "y": 1446.0087305760426
+          },
+          "nodeIndex": "MaterialConsumption",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 3141.8094638012481,
+            "y": 1993.5138453783227
+          },
+          "nodeIndex": "MovementType",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 520.61777702001746,
+            "y": 1428.3608665696142
+          },
+          "nodeIndex": "OperatingExpense",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2118.0497762843506,
+            "y": 1947.1499963527656
+          },
+          "nodeIndex": "Order Fulfillment",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2070.2739924612674,
+            "y": 1227.0302242584116
+          },
+          "nodeIndex": "OutboundDelivery",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1013.4852841911003,
+            "y": 1026.8102466409391
+          },
+          "nodeIndex": "Product",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1304.0832651463086,
+            "y": 112.95038955062319
+          },
+          "nodeIndex": "ProductionLine",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1305.7290364174344,
+            "y": 768.47806895803387
+          },
+          "nodeIndex": "ProductionOperation",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1599.1727376492704,
+            "y": 425.08876192155913
+          },
+          "nodeIndex": "ProductionOrder",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1599.0376419015515,
+            "y": -10
+          },
+          "nodeIndex": "ProductionPlan",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 887.19243620368525,
+            "y": 2174.717235317878
+          },
+          "nodeIndex": "PurchaseOrder",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2703.8761149209631,
+            "y": 1267.5655607479644
+          },
+          "nodeIndex": "QualityDefect",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2409.0093880842014,
+            "y": 1204.0906745580564
+          },
+          "nodeIndex": "QualityInspection",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 3556.7234231462071,
+            "y": 1764.087101541656
+          },
+          "nodeIndex": "Reporting Context",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1057.1177311647234,
+            "y": 1810.3620152393514
+          },
+          "nodeIndex": "SalesInvoice",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 637.75852840003756,
+            "y": 1792.7941618329264
+          },
+          "nodeIndex": "SalesOrder",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1967.786571680223,
+            "y": 2374.0612737730953
+          },
+          "nodeIndex": "Shipment",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 611.689807576665,
+            "y": 3205.2513128998162
+          },
+          "nodeIndex": "Supplier",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 164.89252968925791,
+            "y": 2487.9389553395663
+          },
+          "nodeIndex": "SupplierMaterial",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1460.7009598684747,
+            "y": 3472.7082206612067
+          },
+          "nodeIndex": "TransportMode",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1673.5862603966993,
+            "y": 2532.7856640618734
+          },
+          "nodeIndex": "Warehouse",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}
