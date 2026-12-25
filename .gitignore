@@ -52,3 +52,6 @@ data/processed/validated/*.csv
 
 # Large reproducible advanced SQL query outputs
 data/processed/advanced_sql/*.txt
+
+# Generated ETL reports and schema contracts
+data/processed/etl/
