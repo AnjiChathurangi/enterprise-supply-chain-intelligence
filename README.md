@@ -1,184 +1,85 @@
-# Enterprise Supply Chain & Business Intelligence Platform
+# Enterprise Supply Chain Intelligence
+### IM Apparel Manufacturing | End-to-end enterprise BI and analytics portfolio project
 
-## Project Overview
+A locally executed, synthetic apparel manufacturing analytics platform integrating procurement, inventory, production, quality, sales, logistics and finance. The platform demonstrates an end-to-end workflow from ERP data generation and quality assurance to a dimensional warehouse, semantic modeling, BI dashboards, operational automation and predictive planning.
 
-An end-to-end enterprise data engineering, business intelligence and predictive analytics platform designed for the apparel manufacturing industry.
+**Scope:** Synthetic demonstration, January 2023–December 2025; not a live commercial ERP implementation. No Oracle server, Docker, WSL, virtual machine or paid cloud deployment is required.
 
-The platform integrates simulated ERP operational data across procurement, inventory, production, quality management, sales, logistics and finance to support data-driven business decisions.
+## Architecture
 
-## Business Scenario
+```mermaid
+flowchart LR
+  A[Synthetic ERP CSVs] --> B[Profiling and remediation]
+  B --> C[IM_ERP: SQL Server]
+  C --> D[Staging and ETL]
+  D --> E[IM_DW: dimensional warehouse]
+  E --> F[SSAS tabular model and DAX]
+  F --> G[Power BI]
+  E --> H[Excel-compatible / Tableau / RDL reports]
+  E --> I[Python inventory alerts and forecasting]
+  H --> J[Power Automate Desktop]
+  I --> J
+  K[Power Apps requisition prototype]
+```
 
-Nexora Apparel Manufacturing is a fictional manufacturing company facing challenges related to fragmented operational data, inventory shortages, supplier delays, production inefficiencies and manual management reporting.
+Power Apps is an isolated session-based prototype, not a live ERP write-back path. Tableau uses an aggregated synthetic CSV extract. The RDL report is locally previewed, not published to an SSRS service.
 
-This project addresses these challenges through centralized data management, automated data pipelines, enterprise reporting and predictive analytics.
+## Scale and previously verified results
 
-## Project Objectives
-
-- Integrate ERP-style operational data.
-- Develop a relational operational database.
-- Build an enterprise analytical data warehouse.
-- Automate data integration and transformation.
-- Develop interactive business intelligence dashboards.
-- Analyze supply chain and manufacturing performance.
-- Forecast product demand.
-- Generate inventory replenishment recommendations.
-- Automate selected reporting and operational workflows.
-- Deploy a publicly accessible analytics application.
-
-## Business Domains
-
-- Procurement and supplier management
-- Inventory and warehouse management
-- Production planning and manufacturing
-- Quality management
-- Sales and customer management
-- Logistics and shipment management
-- Financial performance
-- Demand forecasting and inventory optimization
-
-## ERP Dataset
-
-The platform uses a reproducible synthetic ERP dataset representing
-three years of operations at IM Apparel Manufacturing.
-
-| Metric | Value |
+| Measure | Result |
 |---|---:|
-| Simulation period | 2023–2025 |
-| Calendar days | 1,096 |
-| Manufacturing factories | 3 |
-| Warehouses | 6 |
-| Production lines | 15 |
-| ERP tables | 33 |
-| Total records | 618,090 |
-| Purchase orders | 9,519 |
-| Production orders | 11,745 |
-| Sales orders | 17,038 |
-| Automated tests passed | 87 |
-| Dataset integrity checks passed | 117 |
-
-The dataset is generated through interconnected business process
-simulation, with chronological transaction processing, shared
-inventory balances and automated reconciliation.
-
-For implementation details, see
-[ERP Data Architecture and Generation](docs/erp_data_generation.md).
-
-## Planned Technology Stack
-
-| Category | Technologies |
-|---|---|
-| Programming | Python, T-SQL, PL/SQL, VBA |
-| Databases | Microsoft SQL Server, Oracle Database |
-| Data Engineering | SSIS, Apache Airflow, Pandas |
-| Data Warehousing | Dimensional Modeling, Star Schema |
-| Semantic Modeling | SSAS |
-| Business Intelligence | Power BI, DAX, Power Query, Tableau |
-| Enterprise Reporting | SSRS, Microsoft Excel, Power Pivot |
-| Business Automation | Power Automate, Power Apps |
-| Predictive Analytics | Statistical Forecasting, Machine Learning |
-| ERP Domain | SAP MM, PP, SD, QM, FI/CO Concepts |
-| Application Development | Streamlit |
-| Version Control | Git, GitHub |
-| Deployment | Streamlit Community Cloud, Tableau Public |
-
-## Development Environment
-
-- Windows
-- Visual Studio Code
-- Python 3.12.3
-- SQL Server 2022 Developer Edition
-- SQL Server Management Studio
-- Microsoft ODBC Driver 17 for SQL Server
-
-## Project Structure
-
-    enterprise-supply-chain-intelligence/
-    ├── app/
-    ├── assets/
-    ├── automation/
-    ├── data/
-    │   ├── raw/
-    │   ├── processed/
-    │   └── exports/
-    ├── docs/
-    ├── etl/
-    │   ├── airflow/
-    │   └── ssis/
-    ├── notebooks/
-    ├── reports/
-    │   ├── excel/
-    │   ├── powerbi/
-    │   ├── ssas/
-    │   ├── ssrs/
-    │   └── tableau/
-    ├── sql/
-    │   ├── operational/
-    │   ├── warehouse/
-    │   ├── analytics/
-    │   └── oracle/
-    ├── src/
-    ├── tests/
-    ├── .gitignore
-    ├── requirements.txt
-    └── README.md
-
-## Documentation
-
-- [Project Development Plan](docs/project_plan.md)
-- [Business Requirements](docs/business_requirements.md)
-
-## Data Disclaimer
-
-All company information, customer records, supplier records and operational transactions used in this project are synthetic and generated for educational and demonstration purposes.
-
-The ERP data model is inspired by enterprise business processes and does not represent a direct connection to a production SAP system.
-
-## Data Quality and Exploratory Analysis
-
-The platform includes an automated data quality framework
-for profiling, cleaning, recovery and validation of ERP data.
-
-### Data Quality Results
-
-| Metric | Result |
-|---|---:|
-| ERP tables | 33 |
-| Original records | 618,090 |
-| Source extract records | 618,483 |
-| Injected data quality issues | 1,127 |
-| Detected issues | 1,127 |
-| Controlled detection precision | 100% |
-| Controlled detection recall | 100% |
-| Validated records | 618,090 |
-
-### Analytical Domains
-
-- Procurement and supplier performance
-- Inventory management and ABC classification
-- Production, OEE and quality performance
-- Sales, customer and logistics performance
-- Finance and profitability
-
-### Selected Business Results
-
-| KPI | Result |
-|---|---:|
-| Total revenue | LKR 16.33 billion |
-| Operating profit | LKR 6.72 billion |
-| Gross margin | 44.87% |
-| Operating margin | 41.14% |
-| Overall Equipment Effectiveness | 58.80% |
+| Operational source tables | 33 |
+| ERP records | 618,090 |
+| Quality issues injected and detected | 1,127 |
+| Detection precision / recall (synthetic issue set) | 100% / 100% |
+| Integrity checks | 117 passed |
+| Warehouse dimensions / facts / reference tables | 17 / 18 / 3 |
+| Warehouse fact records | 539,892 |
+| Logical reads, six indexed query benchmarks | 3,835 → 230 (94.0% reduction) |
+| Revenue | LKR 16,326,805,208.01 |
+| Gross profit | LKR 7,326,245,564.20 |
+| Operating profit | LKR 6,716,038,170.49 |
+| Weighted OEE | 58.80% |
 | Order OTIF | 21.97% |
-| Dispatch fulfillment | 83.10% |
+| Inventory snapshot value | LKR 146,906,519.33 |
 
-### Documentation
+These are results from the validated historical simulation. They do not represent an actual company's finances or operational performance. Final regression count and runtime should be taken from the generated validation evidence, not inferred from earlier phase totals.
 
-- [Data Quality and EDA](docs/data_quality_and_eda.md)
-- [Business Insights](docs/business_insights.md)
+## Main technologies
 
-## Author
+Python, pandas, NumPy, pytest, pyodbc; SQL Server 2022 Developer, T-SQL, SSMS, sqlcmd; dimensional modeling, SCD Type 1 and Type 2, SQL/Python ETL; SSAS Tabular, DAX, row-level security; Power BI Desktop, Tableau Public, Power BI Report Builder, XlsxWriter; Power Automate Desktop and Power Apps.
 
-Anjana Kuruppuarachchi
+## Repository navigation
 
-BSc (Hons) in Information Technology
-Specializing in Data Science
+- `src/` — Python generation, quality, analytics, database, warehouse, ETL, semantic, reporting, automation and forecasting modules.
+- `sql/` — database setup, reporting, warehouse, ETL and validation scripts.
+- `tests/` — unit and integration tests arranged by domain.
+- `semantic/ssas/` — tabular model artifacts.
+- `reports/` — Power BI project files, report artifacts, forecasting exports and validation evidence.
+- `apps/powerapps/` — requisition workflow prototype.
+- `scripts/automation/` — attended reporting orchestration.
+- `docs/final/` — final phase register, architecture, requirements, results and runbook.
+
+## Local execution
+
+Use the existing Windows virtual environment and local SQL Server instances (IM_ERP and IM_DW). The detailed operating sequence is in `docs/final/03_runbook_and_uat.md`. Review prerequisites before running setup scripts on a fresh machine. No production database deployment is claimed.
+
+```powershell
+.\.venv\Scripts\Activate.ps1
+python -m pytest tests -q
+python -m src.database.database_validator
+python -m src.forecasting.planning
+powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File scripts/validation/run_final_validation.ps1
+```
+
+Report generation and analytics are read-only. Regression tests may use controlled, isolated transactions and test fixtures; run them only on the demonstration database.
+
+## Forecasting results
+
+Four models were compared using 2024 model selection and rolling 2025 backtesting. Seasonal Naive achieved lower product-level WAPE (42.20% vs 43.40%) and enterprise-level WAPE (9.92% vs 16.55%) than the product-selected strategy. The selected strategy had lower absolute bias. The provisional seasonal baseline for Q1 2026 is 348,440 units. These are forecasts from a historical simulation, not realized demand.
+
+## Security and limitations
+
+Windows integrated authentication for local database access; SSAS roles demonstrate factory-specific filtering. The source and reports are synthetic. The Power Apps prototype uses an in-memory collection; Power Automate is attended. No public production deployment, real-company data or paid connector is included. The 95% service-level assumption is an analytical approximation, not a guaranteed achieved service level.
+
+See `docs/final/02_business_findings.md` for further interpretation and `docs/final/03_runbook_and_uat.md` for validation evidence and manual acceptance checks.
