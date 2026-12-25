@@ -1,0 +1,149 @@
+{
+    "sequence": {
+        "operations": [
+            {
+                "createOrReplace": {
+                    "object": {
+                        "database": "IM_Semantic",
+                        "role": "ExecutiveManagement"
+                    },
+                    "role": {
+                        "name": "ExecutiveManagement",
+                        "description": "Read-only access to all enterprise analytical data.",
+                        "modelPermission": "read",
+                        "tablePermissions": []
+                    }
+                }
+            },
+            {
+                "createOrReplace": {
+                    "object": {
+                        "database": "IM_Semantic",
+                        "role": "BiyagamaManager"
+                    },
+                    "role": {
+                        "name": "BiyagamaManager",
+                        "description": "Read-only factory-level access restricted to FAC001.",
+                        "modelPermission": "read",
+                        "tablePermissions": [
+                            {
+                                "name": "Factory",
+                                "filterExpression": "'Factory'[FactoryID] = \"FAC001\""
+                            },
+                            {
+                                "name": "Warehouse",
+                                "filterExpression": "'Warehouse'[FactoryID] = \"FAC001\""
+                            },
+                            {
+                                "name": "ProductionLine",
+                                "filterExpression": "'ProductionLine'[FactoryID] = \"FAC001\""
+                            },
+                            {
+                                "name": "BillOfMaterials",
+                                "filterExpression": "FALSE()"
+                            },
+                            {
+                                "name": "Order Fulfillment",
+                                "filterExpression": "FALSE()"
+                            },
+                            {
+                                "name": "SalesOrder",
+                                "filterExpression": "FALSE()"
+                            },
+                            {
+                                "name": "SupplierMaterial",
+                                "filterExpression": "FALSE()"
+                            }
+                        ]
+                    }
+                }
+            },
+            {
+                "createOrReplace": {
+                    "object": {
+                        "database": "IM_Semantic",
+                        "role": "KatunayakeManager"
+                    },
+                    "role": {
+                        "name": "KatunayakeManager",
+                        "description": "Read-only factory-level access restricted to FAC002.",
+                        "modelPermission": "read",
+                        "tablePermissions": [
+                            {
+                                "name": "Factory",
+                                "filterExpression": "'Factory'[FactoryID] = \"FAC002\""
+                            },
+                            {
+                                "name": "Warehouse",
+                                "filterExpression": "'Warehouse'[FactoryID] = \"FAC002\""
+                            },
+                            {
+                                "name": "ProductionLine",
+                                "filterExpression": "'ProductionLine'[FactoryID] = \"FAC002\""
+                            },
+                            {
+                                "name": "BillOfMaterials",
+                                "filterExpression": "FALSE()"
+                            },
+                            {
+                                "name": "Order Fulfillment",
+                                "filterExpression": "FALSE()"
+                            },
+                            {
+                                "name": "SalesOrder",
+                                "filterExpression": "FALSE()"
+                            },
+                            {
+                                "name": "SupplierMaterial",
+                                "filterExpression": "FALSE()"
+                            }
+                        ]
+                    }
+                }
+            },
+            {
+                "createOrReplace": {
+                    "object": {
+                        "database": "IM_Semantic",
+                        "role": "KoggalaManager"
+                    },
+                    "role": {
+                        "name": "KoggalaManager",
+                        "description": "Read-only factory-level access restricted to FAC003.",
+                        "modelPermission": "read",
+                        "tablePermissions": [
+                            {
+                                "name": "Factory",
+                                "filterExpression": "'Factory'[FactoryID] = \"FAC003\""
+                            },
+                            {
+                                "name": "Warehouse",
+                                "filterExpression": "'Warehouse'[FactoryID] = \"FAC003\""
+                            },
+                            {
+                                "name": "ProductionLine",
+                                "filterExpression": "'ProductionLine'[FactoryID] = \"FAC003\""
+                            },
+                            {
+                                "name": "BillOfMaterials",
+                                "filterExpression": "FALSE()"
+                            },
+                            {
+                                "name": "Order Fulfillment",
+                                "filterExpression": "FALSE()"
+                            },
+                            {
+                                "name": "SalesOrder",
+                                "filterExpression": "FALSE()"
+                            },
+                            {
+                                "name": "SupplierMaterial",
+                                "filterExpression": "FALSE()"
+                            }
+                        ]
+                    }
+                }
+            }
+        ]
+    }
+}

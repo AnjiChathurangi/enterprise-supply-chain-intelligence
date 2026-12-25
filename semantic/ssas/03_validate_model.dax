@@ -1,0 +1,30 @@
+// Run in an SSMS DAX query connected to IM_Semantic after processing.
+EVALUATE
+ROW(
+    "Rows (orders)", [Sales Orders],
+    "Revenue LKR", [Revenue LKR],
+    "COGS LKR", [COGS LKR],
+    "Gross Profit LKR", [Gross Profit LKR],
+    "Freight LKR", [Freight Cost LKR],
+    "Operating Expense LKR", [Operating Expense LKR],
+    "Production Loss LKR", [Production Loss LKR],
+    "Operating Profit LKR", [Operating Profit LKR],
+    "OEE pct", [OEE %] * 100,
+    "OTIF eligible", [OTIF Eligible Orders],
+    "OTIF passed", [OTIF Passed Orders],
+    "OTIF pct", [OTIF %] * 100,
+    "Inventory Value LKR", [Inventory Value LKR],
+    "Inventory Positions", [Inventory Positions],
+    "Zero stock positions", [Zero Stock Positions]
+)
+EVALUATE
+SUMMARIZECOLUMNS(
+    'Calendar'[YearNumber],
+    FILTER(ALL('Calendar'[YearNumber]), 'Calendar'[YearNumber] <= 2025),
+    "Revenue LKR", [Revenue LKR],
+    "Operating Profit LKR", [Operating Profit LKR],
+    "Revenue YoY pct", [Revenue YoY %] * 100,
+    "OEE pct", [OEE %] * 100,
+    "OTIF pct", [OTIF %] * 100
+)
+ORDER BY 'Calendar'[YearNumber]

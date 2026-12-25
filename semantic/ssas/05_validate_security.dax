@@ -1,0 +1,47 @@
+EVALUATE
+ROW(
+    "Visible Factories",
+        COUNTROWS(
+            FILTER(
+                'Factory',
+                'Factory'[FactoryKey] > 0
+            )
+        ),
+
+    "Visible Factory IDs",
+        CONCATENATEX(
+            FILTER(
+                'Factory',
+                'Factory'[FactoryKey] > 0
+            ),
+            'Factory'[FactoryID],
+            ", "
+        ),
+
+    "Visible Warehouses",
+        COUNTROWS('Warehouse') + 0,
+
+    "Visible Production Lines",
+        COUNTROWS('ProductionLine') + 0,
+
+    "Production Order Rows",
+        COUNTROWS('ProductionOrder') + 0,
+
+    "Sales Order Rows",
+        COUNTROWS('SalesOrder') + 0,
+
+    "Order Fulfillment Rows",
+        COUNTROWS('Order Fulfillment') + 0,
+
+    "BOM Rows",
+        COUNTROWS('BillOfMaterials') + 0,
+
+    "Supplier Material Rows",
+        COUNTROWS('SupplierMaterial') + 0,
+
+    "Revenue LKR",
+        [Revenue LKR],
+
+    "OEE pct",
+        [OEE %] * 100
+)
