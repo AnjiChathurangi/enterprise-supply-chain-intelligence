@@ -40,7 +40,7 @@ COLUMNS = (
 def fetch(server, driver):
     con=connect(server,"IM_DW",driver)
     try:
-        con.timeout=180
+        con.timeout=600
         result={}
         for k in ("Monthly","Controls"):
             cur=con.cursor()

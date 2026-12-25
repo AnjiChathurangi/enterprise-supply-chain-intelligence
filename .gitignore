@@ -59,3 +59,6 @@ data/processed/etl/
 # Power BI local cache and settings
 **/.pbi/cache.abf
 **/.pbi/localSettings.json
+
+# Automated reporting execution outputs
+reports/automation/

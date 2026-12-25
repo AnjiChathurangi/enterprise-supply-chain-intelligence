@@ -136,9 +136,10 @@ def connect(server, database, driver):
 def fetch_warehouse(server="localhost", database="IM_DW", driver="ODBC Driver 17 for SQL Server"):
     con = connect(server, database, driver)
     try:
-        con.timeout = 180
+        con.timeout = 600
         data = {}
         for name, sql in SQL.items():
+            print(f"Loading {name} from IM_DW...", flush=True)
             cursor = con.cursor()
             try:
                 cursor.execute(sql)
